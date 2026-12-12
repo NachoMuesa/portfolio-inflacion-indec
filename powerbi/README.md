@@ -1,23 +1,23 @@
-# Power BI report kit
+# Kit del reporte de Power BI
 
-The `.pbip` project is built in Power BI Desktop (Windows). This folder holds everything the report needs, so the build is a short, repeatable checklist.
+El proyecto `.pbip` se arma en Power BI Desktop (Windows). Esta carpeta reúne lo que el reporte necesita, para que el armado sea una lista corta y repetible.
 
-> Status: the Deneb spec compiles with Vega-Lite 5 on the real data (119 months, minimum labeled). The DAX measures have **not been tested in Power BI Desktop yet**: validate them while building and fix this file if anything changes.
+> Estado: el reporte `.pbip` todavía no existe; esta carpeta es solo el kit para armarlo. La especificación Deneb compila con Vega-Lite 5 sobre los datos reales (119 meses, mínimo rotulado). Las medidas DAX **no se probaron** en Power BI Desktop: valídalas al armar el reporte y corrige este archivo si algo cambia.
 
-## 1. Data
+## 1. Datos
 
-Run the pipeline first (`python -m ipc.pipeline`), then load these files from `data/processed/` with *Get data → Text/CSV* (UTF-8, comma separator):
+Ejecuta primero el pipeline (`python -m ipc.pipeline`) y carga estos archivos de `data/processed/` con *Obtener datos → Texto/CSV* (UTF-8, separador coma):
 
-| Table | Grain | Use |
+| Tabla | Granularidad | Uso |
 |---|---|---|
-| `incidencias` | period × region × breakdown × component | page 1 (who pushes inflation), page 3 (regions) |
-| `precios_relativos` | month × region × comparison | page 2 (regulated vs core) |
-| `ponderaciones` | region × breakdown × component | tooltip and methodology |
-| `ipc_series` | month × region × series | optional drill-through to the raw index |
+| `incidencias` | período × región × apertura × componente | página 1 (qué rubros empujan la inflación), página 3 (regiones) |
+| `precios_relativos` | mes × región × comparación | página 2 (regulados frente a núcleo) |
+| `ponderaciones` | región × apertura × componente | tooltip y metodología |
+| `ipc_series` | mes × región × serie | detalle opcional hacia el índice original |
 
-No relationships are needed for the three pages below: each visual reads one table, and the slicers for `region` use *Edit interactions* or a small `Regiones` dimension table (`DISTINCT(incidencias[region])`) related one-to-many to the three tables.
+No hacen falta relaciones para las tres páginas de abajo: cada visual lee una tabla, y los filtros de `region` usan *Editar interacciones* o una tabla de dimensión `Regiones` (`DISTINCT(incidencias[region])`) relacionada uno a muchos con las tres tablas.
 
-## 2. Measures (DAX)
+## 2. Medidas (DAX)
 
 ```dax
 Incidencia (pp) = SUM ( incidencias[incidencia_pp] )
@@ -40,18 +40,18 @@ CALCULATE (
 )
 ```
 
-`Parte de la inflación (%)` uses a 0–1 ratio: format it as a percentage.
+`Parte de la inflación (%)` usa una proporción de 0 a 1: dale formato de porcentaje.
 
-## 3. Pages
+## 3. Páginas
 
-Same palette as the Streamlit fallback: background `#0f1416`, single-series marks `#f0b43c`, categories Núcleo `#338ced`, Regulados `#e76624`, Estacionales `#00a888` (validated for color blindness on this background).
+Misma paleta que el respaldo en Streamlit: fondo `#0f1416`, marcas de una sola serie `#f0b43c`, categorías Núcleo `#338ced`, Regulados `#e76624`, Estacionales `#00a888` (validada para daltonismo sobre este fondo).
 
-1. **Qué rubros empujan la inflación.** Slicers: `periodo`, `region`, `grupo`. Horizontal bar of `[Incidencia (pp)]` by `nombre`, sorted descending; tooltip with weight, price change and share. Card: `[Inflación del período (%)]`.
-2. **Regulados frente a núcleo.** Deneb visual with `powerbi/deneb_regulados_vs_nucleo.json` (fields `fecha` and `indice_relativo`; visual-level filter `comparacion = Regulados/Núcleo`). Next to it, a 100% stacked column of `[Incidencia (pp)]` by `periodo` and `nombre` with `grupo = Categoría`.
-3. **Regiones.** Matrix of regions × `periodo` with `[Inflación del período (%)]`, background conditional format diverging around the national value.
+1. **Qué rubros empujan la inflación.** Filtros: `periodo`, `region`, `grupo`. Barras horizontales de `[Incidencia (pp)]` por `nombre`, en orden descendente; tooltip con ponderación, variación de precios y parte de la inflación. Tarjeta: `[Inflación del período (%)]`.
+2. **Regulados frente a núcleo.** Visual Deneb con `powerbi/deneb_regulados_vs_nucleo.json` (campos `fecha` e `indice_relativo`; filtro a nivel de visual `comparacion = Regulados/Núcleo`). Al lado, columnas apiladas al 100 % de `[Incidencia (pp)]` por `periodo` y `nombre` con `grupo = Categoría`.
+3. **Regiones.** Matriz de regiones × `periodo` con `[Inflación del período (%)]`, formato condicional de fondo divergente respecto del valor nacional.
 
-Label every visual with its technique and source in the subtitle, for example: *Técnica: incidencia = ponderación × variación · Fuente: INDEC, IPC base dic. 2016*.
+Rotula cada visual con su técnica y su fuente en el subtítulo, por ejemplo: *Técnica: incidencia = ponderación × variación · Fuente: INDEC, IPC base dic. 2016*.
 
-## 4. Save as PBIP
+## 4. Guardar como PBIP
 
-*File → Save as → Power BI project (.pbip)* into `powerbi/`, so the report and the model are versioned as text. Commit the `.pbip`, the `.Report` and `.SemanticModel` folders; never commit `.pbi/cache.abf` or `localSettings.json`.
+*Archivo → Guardar como → Proyecto de Power BI (.pbip)* dentro de `powerbi/`, para versionar el reporte y el modelo como texto. Sube a git el `.pbip` y las carpetas `.Report` y `.SemanticModel`; nunca subas `.pbi/cache.abf` ni `localSettings.json`.
