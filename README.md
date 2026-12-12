@@ -1,5 +1,7 @@
 # Inflación en Argentina por región y rubro
 
+[![Publicación](https://github.com/NachoMuesa/portfolio-inflacion-indec/actions/workflows/pages.yml/badge.svg)](https://github.com/NachoMuesa/portfolio-inflacion-indec/actions/workflows/pages.yml)
+
 **Pregunta:** ¿qué rubros y qué regiones empujan la inflación, y cómo cambió el peso de los precios regulados frente a la inflación núcleo desde 2017?
 
 **Resultado:** alimentos y bebidas explica el 29 % de la inflación acumulada entre dic. 2016 y oct. 2026. Los precios regulados llegaron a estar un 35 % atrasados frente a la inflación núcleo en dic. 2023 y recuperaron todo ese atraso entre 2024 y 2026 (hoy están un 6 % por encima de su nivel relativo de 2016).
@@ -53,3 +55,7 @@ tests/                tests con datos sintéticos que imitan el formato del INDE
 
 - **Versión estática (la demo pública):** `.github/workflows/pages.yml` corre los tests, genera `site/` desde `data/processed/` y lo publica en GitHub Pages. Los filtros se calculan en el navegador; no hay servidor ni claves.
 - **Streamlit (opcional):** en Streamlit Community Cloud, conectar el repositorio y elegir `app.py` como archivo principal. No usa claves ni secretos.
+
+## Licencia
+
+El código está bajo licencia [MIT](LICENSE). Los datos son del INDEC y se reproducen citando la fuente.
