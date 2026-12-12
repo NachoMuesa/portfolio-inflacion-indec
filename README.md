@@ -1,0 +1,50 @@
+# Inflación en Argentina por región y rubro
+
+**Pregunta:** ¿qué rubros y qué regiones empujan la inflación, y cómo cambió el peso de los precios regulados frente a la inflación núcleo desde 2017?
+
+**Resultado:** alimentos y bebidas explica el 29 % de la inflación acumulada entre dic. 2016 y oct. 2026. Los precios regulados llegaron a estar un 35 % atrasados frente a la inflación núcleo en dic. 2023 y recuperaron todo ese atraso entre 2024 y 2026 (hoy están un 6 % por encima de su nivel relativo de 2016).
+
+- Caso de estudio: [`docs/caso-de-estudio.md`](docs/caso-de-estudio.md)
+- Dashboard sin cuenta (Streamlit): `app.py` · demo en línea: pendiente
+- Reporte de Power BI: kit en [`powerbi/`](powerbi/README.md)
+
+## Datos
+
+| | |
+|---|---|
+| Fuente | INDEC, Índice de precios al consumidor, base dic. 2016: [`serie_ipc_divisiones.csv`](https://www.indec.gob.ar/ftp/cuadros/economia/serie_ipc_divisiones.csv) |
+| Tipo | Públicos y oficiales. Se permite su reproducción citando la fuente ([Política de difusión del INDEC](https://www.indec.gob.ar/ftp/cuadros/publicaciones/politica_difusion_indec.pdf)). |
+| Período | dic. 2016 a oct. 2026, mensual, 6 regiones y total nacional |
+| Procedencia | `data/processed/fuente.json` guarda URL, fecha de publicación y SHA-256 del archivo usado |
+
+El archivo original se descarga en `data/raw/` (fuera del control de versiones). En el repositorio solo quedan las tablas procesadas.
+
+## Cómo correrlo
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate            # Windows  (source .venv/bin/activate en Linux/macOS)
+pip install -r requirements.txt -r requirements-dev.txt
+
+set PYTHONPATH=src                # Windows  (export PYTHONPATH=src en Linux/macOS)
+python -m ipc.pipeline            # descarga, limpia y genera data/processed/
+python -m ipc.pipeline --offline  # reutiliza el archivo ya descargado
+pytest                            # tests de limpieza y cálculo
+streamlit run app.py              # dashboard en http://localhost:8501
+```
+
+## Estructura
+
+```text
+src/ipc/download.py   descarga y registro de procedencia
+src/ipc/cleaning.py   lectura y limpieza del CSV del INDEC
+src/ipc/analysis.py   ponderaciones, incidencias y precios relativos
+src/ipc/pipeline.py   genera las tablas de data/processed/
+app.py                dashboard Streamlit (respaldo sin cuenta de Power BI)
+powerbi/              medidas DAX, especificación Deneb y guía del reporte PBIP
+tests/                tests con datos sintéticos que imitan el formato del INDEC
+```
+
+## Despliegue en Streamlit Community Cloud
+
+Conectar el repositorio, elegir `app.py` como archivo principal. No usa claves ni secretos.

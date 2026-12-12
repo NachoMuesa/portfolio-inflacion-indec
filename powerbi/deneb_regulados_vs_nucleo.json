@@ -1,0 +1,42 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Regulated vs core relative price (Dec 2016 = 100). Fields: fecha, indice_relativo from precios_relativos, filtered to comparacion = 'Regulados/Núcleo' and one region.",
+  "data": {"name": "dataset"},
+  "config": {
+    "background": "#0f1416",
+    "view": {"stroke": null},
+    "axis": {"gridColor": "#2a363b", "domainColor": "#2a363b", "labelColor": "#93a1a6", "titleColor": "#93a1a6", "tickColor": "#2a363b"},
+    "font": "Segoe UI"
+  },
+  "layer": [
+    {
+      "mark": {"type": "rule", "strokeDash": [3, 4], "color": "#93a1a6"},
+      "encoding": {"y": {"datum": 100}}
+    },
+    {
+      "mark": {"type": "line", "color": "#f0b43c", "strokeWidth": 2},
+      "encoding": {
+        "x": {"field": "fecha", "type": "temporal", "title": null},
+        "y": {"field": "indice_relativo", "type": "quantitative", "title": "Precio relativo (dic. 2016 = 100)", "scale": {"zero": false}},
+        "tooltip": [
+          {"field": "fecha", "type": "temporal", "format": "%m/%Y", "title": "Mes"},
+          {"field": "indice_relativo", "type": "quantitative", "format": ".1f", "title": "Regulados / Núcleo"}
+        ]
+      }
+    },
+    {
+      "transform": [{"window": [{"op": "rank", "as": "orden"}], "sort": [{"field": "indice_relativo", "order": "ascending"}]}, {"filter": "datum.orden === 1"}],
+      "layer": [
+        {"mark": {"type": "point", "filled": true, "size": 70, "color": "#f0b43c", "stroke": "#0f1416", "strokeWidth": 2}},
+        {
+          "mark": {"type": "text", "dy": 18, "color": "#e9e4d8", "fontSize": 12},
+          "encoding": {"text": {"field": "indice_relativo", "type": "quantitative", "format": ".1f"}}
+        }
+      ],
+      "encoding": {
+        "x": {"field": "fecha", "type": "temporal"},
+        "y": {"field": "indice_relativo", "type": "quantitative"}
+      }
+    }
+  ]
+}
