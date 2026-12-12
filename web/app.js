@@ -5,9 +5,14 @@
 // so it has loaded when this runs). If that stylesheet fails to load, every color falls back to
 // one neutral gray so the charts stay readable instead of getting empty colors.
 const token = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "#8a8a8a";
-const SURFACE = token("--surface"), TEXT = token("--text"), MUTED = token("--muted"), RULE = token("--rule"), ACCENT = token("--accent");
-const CATEGORY_COLORS = { "Núcleo": token("--chart-1"), "Regulados": token("--chart-2"), "Estacionales": token("--chart-3") };
-const DIVERGING = [[0, token("--bad")], [0.5, token("--chart-neutral")], [1, token("--chart-1")]];
+// The palette has a light and a dark theme, so the colors are read again on every theme switch.
+let SURFACE, TEXT, MUTED, RULE, ACCENT, CATEGORY_COLORS, DIVERGING;
+function readColors() {
+  SURFACE = token("--surface"); TEXT = token("--text"); MUTED = token("--muted"); RULE = token("--rule"); ACCENT = token("--accent");
+  CATEGORY_COLORS = { "Núcleo": token("--chart-1"), "Regulados": token("--chart-2"), "Estacionales": token("--chart-3") };
+  DIVERGING = [[0, token("--bad")], [0.5, token("--chart-neutral")], [1, token("--chart-1")]];
+}
+readColors();
 const SOURCE = "Fuente: INDEC, IPC base dic. 2016";
 const CONFIG = { responsive: true, displayModeBar: false };
 
@@ -149,7 +154,8 @@ function renderMap(data) {
   Plotly.react("g-mapa", [{
     type: "heatmap", z: m.diferencia, x: m.periodos, y: m.regiones, colorscale: DIVERGING, zmin: -limit, zmax: limit,
     customdata: m.inflacion, text: m.diferencia.map((row) => row.map((v) => signed(v, 1))),
-    texttemplate: narrow() ? "" : "%{text}", textfont: { color: TEXT, size: 11 },
+    // No fixed text color: Plotly picks a light or dark one per cell that contrasts with its fill.
+    texttemplate: narrow() ? "" : "%{text}", textfont: { size: 11 },
     xgap: 2, ygap: 2,
     colorbar: { title: { text: "pp", font: { color: MUTED } }, tickfont: { color: MUTED }, thickness: 12 },
     hovertemplate: "<b>%{y}</b> %{x}<br>Inflación: %{customdata:,.1f} %<br>Diferencia con el nacional: %{text} pp<extra></extra>",
@@ -213,6 +219,12 @@ async function main() {
   window.addEventListener("resize", () => {
     if (narrow() === wasNarrow) return;
     wasNarrow = narrow();
+    update();
+    renderMap(data);
+  });
+  // Theme switch (tema.js fires it): repaint every chart with the colors of the new theme.
+  document.addEventListener("themechange", () => {
+    readColors();
     update();
     renderMap(data);
   });
