@@ -5,3 +5,6 @@ data/raw/
 .env
 .streamlit/secrets.toml
 site/
+
+# Local working notes (private, never published)
+odd/
