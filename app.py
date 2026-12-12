@@ -169,7 +169,7 @@ with st.expander("Metodología y limitaciones"):
 - **Fuente:** [{meta['url']}]({meta['url']}), publicado por el INDEC el {meta.get('last_modified', 's/d')}. Se permite su reproducción citando la fuente.
 - **Ponderaciones:** el INDEC no las publica en este archivo. Como el IPC base dic. 2016 es un índice de canasta fija,
   el nivel general de cada región es la suma ponderada de sus rubros; las ponderaciones se recuperan por mínimos cuadrados
-  sobre los {meta['filas']:,} registros. En las regiones el ajuste es exacto; el total nacional lo agrega el INDEC desde las regiones,
+  sobre los {meta['filas']:,} registros. En las regiones el error de ajuste es menor a 0,1 % sobre el nivel general; el total nacional lo agrega el INDEC desde las regiones,
   por lo que sus ponderaciones son aproximadas (error máximo de 0,2 % sobre el nivel general).
 - **Períodos:** cada año se mide de diciembre a diciembre; el último año va de diciembre a {meta['periodo_hasta']}.
 - **Precio relativo:** índice de Regulados dividido por el de Núcleo, rebasado a 100 en dic. 2016.

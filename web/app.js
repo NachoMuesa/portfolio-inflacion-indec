@@ -156,7 +156,7 @@ function renderMethodology(data) {
   const f = data.fuente;
   const items = [
     ["Fuente:", ` ${f.url}, publicado por el INDEC el ${f.last_modified ?? "s/d"}. Se permite su reproducción citando la fuente.`],
-    ["Ponderaciones:", ` el INDEC no las publica en este archivo. Como el IPC base dic. 2016 es un índice de canasta fija, el nivel general de cada región es la suma ponderada de sus rubros; las ponderaciones se recuperan por mínimos cuadrados sobre los ${f.filas.toLocaleString("es-AR")} registros. En las regiones el ajuste es exacto; el total nacional lo agrega el INDEC desde las regiones, por lo que sus ponderaciones son aproximadas (error máximo de 0,2 % sobre el nivel general).`],
+    ["Ponderaciones:", ` el INDEC no las publica en este archivo. Como el IPC base dic. 2016 es un índice de canasta fija, el nivel general de cada región es la suma ponderada de sus rubros; las ponderaciones se recuperan por mínimos cuadrados sobre los ${f.filas.toLocaleString("es-AR")} registros. En las regiones el error de ajuste es menor a 0,1 % sobre el nivel general; el total nacional lo agrega el INDEC desde las regiones, por lo que sus ponderaciones son aproximadas (error máximo de 0,2 % sobre el nivel general).`],
     ["Períodos:", ` cada año se mide de diciembre a diciembre; el último año va de diciembre a ${f.periodo_hasta}.`],
     ["Precio relativo:", " índice de Regulados dividido por el de Núcleo, rebasado a 100 en dic. 2016."],
   ];
