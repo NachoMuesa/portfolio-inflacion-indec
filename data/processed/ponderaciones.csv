@@ -1,0 +1,120 @@
+region,grupo,codigo,nombre,ponderacion,residuo_max_pct,metodo
+Cuyo,División,01,Alimentos y bebidas no alcohólicas,0.2842220610374444,5.273684943116743e-05,exacta
+Cuyo,División,02,Bebidas alcohólicas y tabaco,0.03572854154778515,5.273684943116743e-05,exacta
+Cuyo,División,03,Prendas de vestir y calzado,0.11381109296394243,5.273684943116743e-05,exacta
+Cuyo,División,04,"Vivienda, agua, electricidad, gas y otros combustibles",0.08883153179863355,5.273684943116743e-05,exacta
+Cuyo,División,05,Equipamiento y mantenimiento del hogar,0.06278891776173819,5.273684943116743e-05,exacta
+Cuyo,División,06,Salud,0.07402445321878875,5.273684943116743e-05,exacta
+Cuyo,División,07,Transporte,0.12102096459716755,5.273684943116743e-05,exacta
+Cuyo,División,08,Comunicación,0.025292506357615336,5.273684943116743e-05,exacta
+Cuyo,División,09,Recreación y cultura,0.06717616700795714,5.273684943116743e-05,exacta
+Cuyo,División,10,Educación,0.022359293931959862,5.273684943116743e-05,exacta
+Cuyo,División,11,Restaurantes y hoteles,0.0684613729368237,5.273684943116743e-05,exacta
+Cuyo,División,12,Bienes y servicios varios,0.03628304947944927,5.273684943116743e-05,exacta
+Cuyo,Categoría,Estacional,Estacionales,0.11723611636954696,5.49131917445918e-05,exacta
+Cuyo,Categoría,Núcleo,Núcleo,0.6750259620106601,5.49131917445918e-05,exacta
+Cuyo,Categoría,Regulados,Regulados,0.20773793962184633,5.49131917445918e-05,exacta
+Cuyo,Bienes y servicios,B,Bienes,0.7123220867395463,5.40574268532472e-05,exacta
+Cuyo,Bienes y servicios,S,Servicios,0.28767791440659823,5.40574268532472e-05,exacta
+GBA,División,01,Alimentos y bebidas no alcohólicas,0.23440007011628908,4.313270656299762e-05,exacta
+GBA,División,02,Bebidas alcohólicas y tabaco,0.032749937156600156,4.313270656299762e-05,exacta
+GBA,División,03,Prendas de vestir y calzado,0.08485561026987279,4.313270656299762e-05,exacta
+GBA,División,04,"Vivienda, agua, electricidad, gas y otros combustibles",0.1046039671216771,4.313270656299762e-05,exacta
+GBA,División,05,Equipamiento y mantenimiento del hogar,0.06266301983507,4.313270656299762e-05,exacta
+GBA,División,06,Salud,0.0880440741320124,4.313270656299762e-05,exacta
+GBA,División,07,Transporte,0.11586620630586861,4.313270656299762e-05,exacta
+GBA,División,08,Comunicación,0.028124783157187132,4.313270656299762e-05,exacta
+GBA,División,09,Recreación y cultura,0.07459496140820783,4.313270656299762e-05,exacta
+GBA,División,10,Educación,0.030154978877318446,4.313270656299762e-05,exacta
+GBA,División,11,Restaurantes y hoteles,0.10840929970431178,4.313270656299762e-05,exacta
+GBA,División,12,Bienes y servicios varios,0.03553307385320691,4.313270656299762e-05,exacta
+GBA,Categoría,Estacional,Estacionales,0.10255589379142421,6.0464119178999917e-05,exacta
+GBA,Categoría,Núcleo,Núcleo,0.6697266966720294,6.0464119178999917e-05,exacta
+GBA,Categoría,Regulados,Regulados,0.22771739490860798,6.0464119178999917e-05,exacta
+GBA,Bienes y servicios,B,Bienes,0.5932630705339208,5.614723281996209e-05,exacta
+GBA,Bienes y servicios,S,Servicios,0.406736929612198,5.614723281996209e-05,exacta
+Nacional,División,01,Alimentos y bebidas no alcohólicas,0.27136815920330265,0.21954941770916367,aproximada
+Nacional,División,02,Bebidas alcohólicas y tabaco,0.030274109178517777,0.21954941770916367,aproximada
+Nacional,División,03,Prendas de vestir y calzado,0.09881804684185311,0.21954941770916367,aproximada
+Nacional,División,04,"Vivienda, agua, electricidad, gas y otros combustibles",0.09472152836737846,0.21954941770916367,aproximada
+Nacional,División,05,Equipamiento y mantenimiento del hogar,0.06667970788784179,0.21954941770916367,aproximada
+Nacional,División,06,Salud,0.07894689914829088,0.21954941770916367,aproximada
+Nacional,División,07,Transporte,0.11213701820915552,0.21954941770916367,aproximada
+Nacional,División,08,Comunicación,0.031033526210191335,0.21954941770916367,aproximada
+Nacional,División,09,Recreación y cultura,0.07626348239012057,0.21954941770916367,aproximada
+Nacional,División,10,Educación,0.02105464941997126,0.21954941770916367,aproximada
+Nacional,División,11,Restaurantes y hoteles,0.0889146160003541,0.21954941770916367,aproximada
+Nacional,División,12,Bienes y servicios varios,0.02793915316868656,0.21954941770916367,aproximada
+Nacional,Categoría,Estacional,Estacionales,0.11323702473116151,0.050654043990524644,aproximada
+Nacional,Categoría,Núcleo,Núcleo,0.6778159918870277,0.050654043990524644,aproximada
+Nacional,Categoría,Regulados,Regulados,0.2085081048581814,0.050654043990524644,aproximada
+Nacional,Bienes y servicios,B,Bienes,0.6648973867060514,0.20511276503213863,aproximada
+Nacional,Bienes y servicios,S,Servicios,0.33340217494521385,0.20511276503213863,aproximada
+Noreste,División,01,Alimentos y bebidas no alcohólicas,0.35300483829832796,4.32474761093344e-05,exacta
+Noreste,División,02,Bebidas alcohólicas y tabaco,0.036382342182250366,4.32474761093344e-05,exacta
+Noreste,División,03,Prendas de vestir y calzado,0.11601617647340709,4.32474761093344e-05,exacta
+Noreste,División,04,"Vivienda, agua, electricidad, gas y otros combustibles",0.08111646720823941,4.32474761093344e-05,exacta
+Noreste,División,05,Equipamiento y mantenimiento del hogar,0.07783654491334643,4.32474761093344e-05,exacta
+Noreste,División,06,Salud,0.05264895701998732,4.32474761093344e-05,exacta
+Noreste,División,07,Transporte,0.09625990116047603,4.32474761093344e-05,exacta
+Noreste,División,08,Comunicación,0.0281997921952368,4.32474761093344e-05,exacta
+Noreste,División,09,Recreación y cultura,0.062345103831724244,4.32474761093344e-05,exacta
+Noreste,División,10,Educación,0.013570966068343543,4.32474761093344e-05,exacta
+Noreste,División,11,Restaurantes y hoteles,0.049574892527812095,4.32474761093344e-05,exacta
+Noreste,División,12,Bienes y servicios varios,0.03304409971965742,4.32474761093344e-05,exacta
+Noreste,Categoría,Estacional,Estacionales,0.12465394074101716,7.174344738509922e-05,exacta
+Noreste,Categoría,Núcleo,Núcleo,0.6987906823897557,7.174344738509922e-05,exacta
+Noreste,Categoría,Regulados,Regulados,0.1765553786429057,7.174344738509922e-05,exacta
+Noreste,Bienes y servicios,B,Bienes,0.774058028149374,4.728812961396694e-05,exacta
+Noreste,Bienes y servicios,S,Servicios,0.22594197684299588,4.728812961396694e-05,exacta
+Noroeste,División,01,Alimentos y bebidas no alcohólicas,0.34671240509113666,4.512430645089352e-05,exacta
+Noroeste,División,02,Bebidas alcohólicas y tabaco,0.031280414344849766,4.512430645089352e-05,exacta
+Noroeste,División,03,Prendas de vestir y calzado,0.12370449047412643,4.512430645089352e-05,exacta
+Noroeste,División,04,"Vivienda, agua, electricidad, gas y otros combustibles",0.07001438118264938,4.512430645089352e-05,exacta
+Noroeste,División,05,Equipamiento y mantenimiento del hogar,0.06123160271450109,4.512430645089352e-05,exacta
+Noroeste,División,06,Salud,0.06325144788856447,4.512430645089352e-05,exacta
+Noroeste,División,07,Transporte,0.08406566596603832,4.512430645089352e-05,exacta
+Noroeste,División,08,Comunicación,0.025926651377870046,4.512430645089352e-05,exacta
+Noroeste,División,09,Recreación y cultura,0.059473354946354695,4.512430645089352e-05,exacta
+Noroeste,División,10,Educación,0.020406902661790488,4.512430645089352e-05,exacta
+Noroeste,División,11,Restaurantes y hoteles,0.0798875524533827,4.512430645089352e-05,exacta
+Noroeste,División,12,Bienes y servicios varios,0.0340450993749587,4.512430645089352e-05,exacta
+Noroeste,Categoría,Estacional,Estacionales,0.1279606474625518,5.878609580489016e-05,exacta
+Noroeste,Categoría,Núcleo,Núcleo,0.6927595108682814,5.878609580489016e-05,exacta
+Noroeste,Categoría,Regulados,Regulados,0.1792798292282966,5.878609580489016e-05,exacta
+Noroeste,Bienes y servicios,B,Bienes,0.7516995693209003,6.186220589508707e-05,exacta
+Noroeste,Bienes y servicios,S,Servicios,0.24830042745594957,6.186220589508707e-05,exacta
+Pampeana,División,01,Alimentos y bebidas no alcohólicas,0.2864713518461182,5.512539519051405e-05,exacta
+Pampeana,División,02,Bebidas alcohólicas y tabaco,0.037999386130521035,5.512539519051405e-05,exacta
+Pampeana,División,03,Prendas de vestir y calzado,0.10426125565288778,5.512539519051405e-05,exacta
+Pampeana,División,04,"Vivienda, agua, electricidad, gas y otros combustibles",0.08668311292374561,5.512539519051405e-05,exacta
+Pampeana,División,05,Equipamiento y mantenimiento del hogar,0.06341314951045321,5.512539519051405e-05,exacta
+Pampeana,División,06,Salud,0.08164657465390147,5.512539519051405e-05,exacta
+Pampeana,División,07,Transporte,0.10407499832034248,5.512539519051405e-05,exacta
+Pampeana,División,08,Comunicación,0.028606898939663925,5.512539519051405e-05,exacta
+Pampeana,División,09,Recreación y cultura,0.07392334124384145,5.512539519051405e-05,exacta
+Pampeana,División,10,Educación,0.01612728551826787,5.512539519051405e-05,exacta
+Pampeana,División,11,Restaurantes y hoteles,0.08104162166893364,5.512539519051405e-05,exacta
+Pampeana,División,12,Bienes y servicios varios,0.035750920790623135,5.512539519051405e-05,exacta
+Pampeana,Categoría,Estacional,Estacionales,0.11979869202141386,6.347456769956514e-05,exacta
+Pampeana,Categoría,Núcleo,Núcleo,0.6870684800712302,6.347456769956514e-05,exacta
+Pampeana,Categoría,Regulados,Regulados,0.19313280807388267,6.347456769956514e-05,exacta
+Pampeana,Bienes y servicios,B,Bienes,0.7012233420982241,5.939733431660166e-05,exacta
+Pampeana,Bienes y servicios,S,Servicios,0.2987766578912886,5.939733431660166e-05,exacta
+Patagonia,División,01,Alimentos y bebidas no alcohólicas,0.2742808266867139,0.03689200854795053,aproximada
+Patagonia,División,02,Bebidas alcohólicas y tabaco,0.03503256175558506,0.03689200854795053,aproximada
+Patagonia,División,03,Prendas de vestir y calzado,0.12823133905973194,0.03689200854795053,aproximada
+Patagonia,División,04,"Vivienda, agua, electricidad, gas y otros combustibles",0.10056043959745029,0.03689200854795053,aproximada
+Patagonia,División,05,Equipamiento y mantenimiento del hogar,0.06549831133451461,0.03689200854795053,aproximada
+Patagonia,División,06,Salud,0.04950083503015869,0.03689200854795053,aproximada
+Patagonia,División,07,Transporte,0.13423072121185448,0.03689200854795053,aproximada
+Patagonia,División,08,Comunicación,0.03188152058782382,0.03689200854795053,aproximada
+Patagonia,División,09,Recreación y cultura,0.0776730460779296,0.03689200854795053,aproximada
+Patagonia,División,10,Educación,0.020885888114951665,0.03689200854795053,aproximada
+Patagonia,División,11,Restaurantes y hoteles,0.05078596743881471,0.03689200854795053,aproximada
+Patagonia,División,12,Bienes y servicios varios,0.03144012885901558,0.03689200854795053,aproximada
+Patagonia,Categoría,Estacional,Estacionales,0.12362739600357935,0.021252821888506503,aproximada
+Patagonia,Categoría,Núcleo,Núcleo,0.6761846787655948,0.021252821888506503,aproximada
+Patagonia,Categoría,Regulados,Regulados,0.20018793905969762,0.021252821888506503,aproximada
+Patagonia,Bienes y servicios,B,Bienes,0.7127547481436669,0.07569265573019901,aproximada
+Patagonia,Bienes y servicios,S,Servicios,0.28724525615671764,0.07569265573019901,aproximada

@@ -1,0 +1,10 @@
+{
+  "url": "https://www.indec.gob.ar/ftp/cuadros/economia/serie_ipc_divisiones.csv",
+  "last_modified": "Thu, 12 Nov 2026 19:03:54 GMT",
+  "downloaded_at": "2026-12-12T04:49:13+00:00",
+  "bytes": 1252806,
+  "sha256": "0776b25299b68f70496b6d717fd567becb26c4d2c018df1a82620cdd62546e9d",
+  "periodo_desde": "2016-12",
+  "periodo_hasta": "2026-10",
+  "filas": 14994
+}
