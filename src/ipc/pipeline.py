@@ -19,6 +19,7 @@ RAW = ROOT / "data" / "raw"
 OUT = ROOT / "data" / "processed"
 GROUPS = ["División", "Categoría", "Bienes y servicios"]
 RELATIVE = [("Regulados", "Núcleo"), ("Estacional", "Núcleo"), ("S", "B")]
+MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 
 
 def periods(dates: pd.Series) -> list[tuple[str, pd.Timestamp, pd.Timestamp]]:
@@ -28,7 +29,7 @@ def periods(dates: pd.Series) -> list[tuple[str, pd.Timestamp, pd.Timestamp]]:
     for year in range(first.year + 1, last.year + 1):
         start = pd.Timestamp(year=year - 1, month=12, day=1)
         end = min(pd.Timestamp(year=year, month=12, day=1), last)
-        label = str(year) if end.month == 12 else f"{year} (ene-{end.strftime('%m')})"
+        label = str(year) if end.month == 12 else f"{year} (ene-{MONTHS[end.month - 1]})"
         out.append((label, start, end))
     out.append((f"{first:%m/%Y} a {last:%m/%Y}", first, last))
     return out

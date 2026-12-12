@@ -101,3 +101,65 @@ def test_relative_price_is_ratio_rebased_to_start(indec_file: Path) -> None:
 
     assert rel.iloc[0] == pytest.approx(100.0)
     assert rel.iloc[-1] == pytest.approx(REG[2] / CORE[2] * 100, abs=1e-3)
+
+
+def test_year_to_date_period_uses_spanish_month_name() -> None:
+    from ipc.pipeline import periods
+
+    dates = pd.Series(pd.to_datetime(["2016-12-01", "2017-12-01", "2018-10-01"]))
+    labels = [label for label, _, _ in periods(dates)]
+
+    assert labels == ["2017", "2018 (ene-oct)", "12/2016 a 10/2018"]
+
+
+def _static_inputs() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, dict]:
+    rows = []
+    for periodo in ["2017", "12/2016 a 12/2017"]:
+        for region, food, edu in [("Nacional", 6.0, 4.0), ("GBA", 7.0, 4.0), ("Cuyo", 3.0, 2.0)]:
+            total = food + edu
+            for nombre, inc in [("Alimentos y bebidas no alcohólicas", food), ("Educación", edu)]:
+                rows.append([periodo, region, "División", nombre, 0.5, inc * 2, inc, inc / total * 100])
+        rows.append([periodo, "Nacional", "Categoría", "Estacional", 0.1, 5.0, 1.0, 10.0])
+    inc = pd.DataFrame(rows, columns=["periodo", "region", "grupo", "nombre", "ponderacion", "variacion_pct",
+                                      "incidencia_pp", "participacion_pct"])
+    rel = pd.DataFrame({
+        "fecha": ["2016-12-01", "2017-06-01", "2017-12-01"] * 2,
+        "region": ["Nacional"] * 3 + ["GBA"] * 3,
+        "comparacion": ["Regulados/Núcleo"] * 6,
+        "indice_relativo": [100.0, 80.0, 90.0, 100.0, 95.0, 99.0],
+    })
+    weights = pd.DataFrame({
+        "region": ["Nacional", "GBA"], "grupo": ["División", "División"], "metodo": ["aproximada", "exacta"],
+    })
+    return inc, rel, weights, {"url": "https://example.test/ipc.csv"}
+
+
+def test_static_headline_is_computed_from_the_tables() -> None:
+    from ipc.static_site import build_payload
+
+    payload = build_payload(*_static_inputs())
+    top = payload["titulares"]
+
+    assert top["rubro"] == "Alimentos y bebidas"
+    assert top["rubro_participacion"] == 60.0
+    assert (top["regulados_minimo"], top["regulados_minimo_fecha"]) == (80.0, "2017-06")
+    assert (top["regulados_ultimo"], top["regulados_ultimo_fecha"]) == (90.0, "2017-12")
+    assert top["brecha_anio"] == "2017"
+    assert top["brecha_pp"] == 6.0
+    assert top["brecha_max"] == {"region": "GBA", "inflacion": 11.0}
+
+
+def test_static_payload_keeps_filters_and_regional_gaps() -> None:
+    from ipc.static_site import build_payload
+
+    payload = build_payload(*_static_inputs())
+
+    assert payload["regiones"] == ["Nacional", "Cuyo", "GBA"]
+    assert payload["periodos"] == ["2017", "12/2016 a 12/2017"]
+    assert payload["anios"] == ["2017"]
+    assert "Estacionales" in {row[3] for row in payload["incidencias"]}
+    assert payload["aproximada"]["Nacional"]["División"] is True
+    assert payload["aproximada"]["GBA"]["División"] is False
+    assert payload["mapa"]["regiones"] == ["Cuyo", "GBA"]
+    assert payload["mapa"]["diferencia"] == [[-5.0], [1.0]]
+    assert payload["relativo"]["GBA"]["valor"] == [100.0, 95.0, 99.0]

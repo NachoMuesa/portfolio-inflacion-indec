@@ -5,7 +5,8 @@
 **Resultado:** alimentos y bebidas explica el 29 % de la inflación acumulada entre dic. 2016 y oct. 2026. Los precios regulados llegaron a estar un 35 % atrasados frente a la inflación núcleo en dic. 2023 y recuperaron todo ese atraso entre 2024 y 2026 (hoy están un 6 % por encima de su nivel relativo de 2016).
 
 - Caso de estudio: [`docs/caso-de-estudio.md`](docs/caso-de-estudio.md)
-- Dashboard sin cuenta (Streamlit): `app.py` · demo en línea: pendiente
+- **Demo en línea, sin cuenta:** https://nachomuesa.github.io/portfolio-inflacion-indec/ (versión estática, se publica sola con cada push a `main`)
+- Dashboard en Streamlit para correr localmente: `app.py`
 - Reporte de Power BI: kit en [`powerbi/`](powerbi/README.md)
 
 ## Datos
@@ -31,6 +32,7 @@ python -m ipc.pipeline            # descarga, limpia y genera data/processed/
 python -m ipc.pipeline --offline  # reutiliza el archivo ya descargado
 pytest                            # tests de limpieza y cálculo
 streamlit run app.py              # dashboard en http://localhost:8501
+python -m ipc.static_site         # versión estática en site/ (abrir con python -m http.server -d site)
 ```
 
 ## Estructura
@@ -40,11 +42,14 @@ src/ipc/download.py   descarga y registro de procedencia
 src/ipc/cleaning.py   lectura y limpieza del CSV del INDEC
 src/ipc/analysis.py   ponderaciones, incidencias y precios relativos
 src/ipc/pipeline.py   genera las tablas de data/processed/
+src/ipc/static_site.py genera la versión estática (site/) a partir de las tablas
+web/                  página, estilos y JavaScript de la versión estática (Plotly.js)
 app.py                dashboard Streamlit (respaldo sin cuenta de Power BI)
 powerbi/              medidas DAX, especificación Deneb y guía del reporte PBIP
 tests/                tests con datos sintéticos que imitan el formato del INDEC
 ```
 
-## Despliegue en Streamlit Community Cloud
+## Despliegue
 
-Conectar el repositorio, elegir `app.py` como archivo principal. No usa claves ni secretos.
+- **Versión estática (la demo pública):** `.github/workflows/pages.yml` corre los tests, genera `site/` desde `data/processed/` y lo publica en GitHub Pages. Los filtros se calculan en el navegador; no hay servidor ni claves.
+- **Streamlit (opcional):** en Streamlit Community Cloud, conectar el repositorio y elegir `app.py` como archivo principal. No usa claves ni secretos.

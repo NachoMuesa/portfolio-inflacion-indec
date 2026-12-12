@@ -2,7 +2,7 @@
 
 **Resultado en una frase:** alimentos y bebidas explica el 29 % de la inflación acumulada entre dic. 2016 y oct. 2026, y los precios regulados, que llegaron a estar un 35 % atrasados frente a la inflación núcleo en dic. 2023, recuperaron todo ese atraso entre 2024 y 2026.
 
-**Rol / Stack / Contexto:** proyecto propio, de punta a punta (datos, análisis, dashboard). Python (pandas, NumPy), Plotly y Streamlit, Power BI con Deneb. Datos públicos del INDEC.
+**Rol / Stack / Contexto:** proyecto propio, de punta a punta (datos, análisis, dashboard). Python (pandas, NumPy), Plotly (Plotly.js en la demo estática) y Streamlit, Power BI con Deneb. Datos públicos del INDEC.
 
 ## Problema y métrica de éxito
 
@@ -55,4 +55,4 @@ Métrica de éxito: que la suma de los aportes por rubro reproduzca la inflació
 
 ## Links
 
-Demo: pendiente · Código: pendiente (repositorio local, todavía sin publicar)
+Demo: https://nachomuesa.github.io/portfolio-inflacion-indec/ · Código: https://github.com/NachoMuesa/portfolio-inflacion-indec

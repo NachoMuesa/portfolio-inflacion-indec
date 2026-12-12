@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inflación por región y rubro</title>
+  <meta name="description" content="Dashboard con datos del INDEC: qué rubros y qué regiones empujan la inflación en Argentina, y cómo se movieron los precios regulados frente a la inflación núcleo desde 2017.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly-cartesian.min.js"
+          integrity="sha384-gKF7EaMDoWW1zLWkouldmVWF5jqEKrAswAciW73iNzqlomabVVPO60XkJvL5q/Ie"
+          crossorigin="anonymous" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="label">Dashboard · datos abiertos del INDEC</p>
+      <h1>¿Qué rubros y qué regiones empujan la inflación?</h1>
+      <p class="lead">Y cómo cambió el peso de los <strong>precios regulados</strong> frente a la
+        <strong>inflación núcleo</strong> desde 2017. <span id="periodo-datos"></span></p>
+    </header>
+
+    <section class="metricas" aria-label="Resultados principales" id="metricas"></section>
+
+    <form class="filtros" aria-label="Filtros" onsubmit="return false">
+      <label>Región <select id="f-region"></select></label>
+      <label>Período <select id="f-periodo"></select></label>
+      <fieldset>
+        <legend>Apertura</legend>
+        <label><input type="radio" name="grupo" value="División" checked> Divisiones</label>
+        <label><input type="radio" name="grupo" value="Categoría"> Categorías</label>
+        <label><input type="radio" name="grupo" value="Bienes y servicios"> Bienes y servicios</label>
+      </fieldset>
+    </form>
+    <p class="estado" id="estado" role="status" aria-live="polite"></p>
+
+    <section class="panel">
+      <h2 id="t-incidencia"></h2>
+      <div id="g-incidencia" class="grafico"></div>
+      <p class="nota" id="n-incidencia"></p>
+    </section>
+
+    <div class="dos">
+      <section class="panel">
+        <h2 id="t-relativo"></h2>
+        <div id="g-relativo" class="grafico"></div>
+        <p class="nota">Técnica: índice Regulados / índice Núcleo, rebasado a 100. Debajo de 100: los regulados se atrasaron · Fuente: INDEC, IPC base dic. 2016</p>
+      </section>
+      <section class="panel">
+        <h2 id="t-categorias"></h2>
+        <div id="g-categorias" class="grafico"></div>
+        <p class="nota" id="n-categorias"></p>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>Qué regiones tuvieron más inflación que el promedio nacional</h2>
+      <div id="g-mapa" class="grafico"></div>
+      <p class="nota">Técnica: diferencia entre la inflación de la región y la nacional, en puntos porcentuales · Fuente: INDEC, IPC base dic. 2016 · azul: por encima del nacional; rojo: por debajo</p>
+    </section>
+
+    <details>
+      <summary>Ver los datos en tabla</summary>
+      <div class="tabla-envoltura">
+        <table id="tabla">
+          <caption id="tabla-titulo"></caption>
+          <thead><tr><th scope="col">Rubro</th><th scope="col">Ponderación</th><th scope="col">Variación de precios</th><th scope="col">Incidencia (pp)</th><th scope="col">Parte de la inflación</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p><a class="btn" href="incidencias.csv" download>Descargar incidencias (CSV)</a></p>
+    </details>
+
+    <details>
+      <summary>Metodología y limitaciones</summary>
+      <ul id="metodologia"></ul>
+    </details>
+
+    <footer>
+      <p>Versión estática del dashboard: los filtros corren en tu navegador con los datos ya procesados.
+        <a href="https://github.com/NachoMuesa/portfolio-inflacion-indec">Código y metodología</a> ·
+        <a href="https://nachomuesa.github.io/proyectos/inflacion-indec/">Caso de estudio</a></p>
+    </footer>
+  </main>
+  <noscript><p class="estado">Este dashboard necesita JavaScript para dibujar los gráficos. Los datos están en <a href="incidencias.csv">incidencias.csv</a>.</p></noscript>
+</body>
+</html>
