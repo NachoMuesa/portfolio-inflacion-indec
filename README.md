@@ -4,12 +4,12 @@
 
 **Pregunta:** ¿qué rubros y qué regiones empujan la inflación, y cómo cambió el peso de los precios regulados frente a la inflación núcleo desde 2017?
 
-**Resultado:** alimentos y bebidas explica el 29 % de la inflación acumulada entre dic. 2016 y oct. 2026. Los precios regulados llegaron a estar un 35 % atrasados frente a la inflación núcleo en dic. 2023 y recuperaron todo ese atraso entre 2024 y 2026 (hoy están un 6 % por encima de su nivel relativo de 2016).
+**Resultado:** alimentos y bebidas explica el 29 % de la inflación acumulada entre dic. 2016 y oct. 2026. Los precios regulados llegaron a estar un 35 % por debajo de su nivel relativo frente a la inflación núcleo de dic. 2016 (índice 64,5 en dic. 2023) y lo recuperaron en 2024-2026 (106,0 en oct. 2026).
 
-- Caso de estudio: [`docs/caso-de-estudio.md`](docs/caso-de-estudio.md)
+- Caso de estudio completo: https://nachomuesa.github.io/proyectos/inflacion-indec/ (resumen en [`docs/caso-de-estudio.md`](docs/caso-de-estudio.md))
 - **Demo en línea, sin cuenta:** https://nachomuesa.github.io/portfolio-inflacion-indec/ (versión estática, se publica sola con cada push a `main`)
 - Dashboard en Streamlit para correr localmente: `app.py`
-- Reporte de Power BI: kit en [`powerbi/`](powerbi/README.md)
+- Kit para armar el reporte de Power BI (medidas DAX sin probar; reporte pendiente): [`powerbi/`](powerbi/README.md)
 
 ## Datos
 
@@ -47,7 +47,7 @@ src/ipc/pipeline.py   genera las tablas de data/processed/
 src/ipc/static_site.py genera la versión estática (site/) a partir de las tablas
 web/                  página, estilos y JavaScript de la versión estática (Plotly.js)
 app.py                dashboard Streamlit (respaldo sin cuenta de Power BI)
-powerbi/              medidas DAX, especificación Deneb y guía del reporte PBIP
+powerbi/              medidas DAX (sin probar), especificación Deneb y guía para armar el reporte (.pbip pendiente)
 tests/                tests con datos sintéticos que imitan el formato del INDEC
 ```
 
