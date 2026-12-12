@@ -1,10 +1,6 @@
+/* Color tokens (--ink, --accent, ...) come from https://nachomuesa.github.io/tokens.css, linked in
+   the HTML before this file. If it fails to load, color-scheme keeps the page dark and readable. */
 :root {
-  --ink: #0f1416;
-  --surface: #172024;
-  --rule: #2a363b;
-  --text: #e9e4d8;
-  --muted: #93a1a6;
-  --accent: #f0b43c;
   color-scheme: dark;
 }
 

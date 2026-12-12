@@ -1,9 +1,13 @@
 // Static dashboard: every number comes from data.json, built by `python -m ipc.static_site`.
 "use strict";
 
-const SURFACE = "#172024", TEXT = "#e9e4d8", MUTED = "#93a1a6", RULE = "#2a363b", ACCENT = "#f0b43c";
-const CATEGORY_COLORS = { "Núcleo": "#338ced", "Regulados": "#e76624", "Estacionales": "#00a888" };
-const DIVERGING = [[0, "#eb6263"], [0.5, "#383838"], [1, "#338ced"]];
+// Colors come from the site tokens (tokens.css, linked in index.html before this deferred script,
+// so it has loaded when this runs). If that stylesheet fails to load, every color falls back to
+// one neutral gray so the charts stay readable instead of getting empty colors.
+const token = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "#8a8a8a";
+const SURFACE = token("--surface"), TEXT = token("--text"), MUTED = token("--muted"), RULE = token("--rule"), ACCENT = token("--accent");
+const CATEGORY_COLORS = { "Núcleo": token("--chart-1"), "Regulados": token("--chart-2"), "Estacionales": token("--chart-3") };
+const DIVERGING = [[0, token("--bad")], [0.5, token("--chart-neutral")], [1, token("--chart-1")]];
 const SOURCE = "Fuente: INDEC, IPC base dic. 2016";
 const CONFIG = { responsive: true, displayModeBar: false };
 
