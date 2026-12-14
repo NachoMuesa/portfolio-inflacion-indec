@@ -102,9 +102,12 @@ function renderIncidence(data, region, periodo, grupo) {
   const body = $("tabla").tBodies[0];
   body.replaceChildren(...[...rows].reverse().map((r) => {
     const tr = document.createElement("tr");
-    for (const text of [r.nombre, `${num(r.ponderacion * 100)} %`, `${num(r.variacion)} %`, num(r.incidencia, 2), `${num(r.participacion)} %`]) {
+    // Each cell carries its column name so narrow screens can stack rows as cards.
+    const nombres = [...$("tabla").tHead.rows[0].cells].map((c) => c.textContent.trim());
+    for (const [i, text] of [r.nombre, `${num(r.ponderacion * 100)} %`, `${num(r.variacion)} %`, num(r.incidencia, 2), `${num(r.participacion)} %`].entries()) {
       const td = document.createElement("td");
       td.textContent = text;
+      td.setAttribute("data-rotulo", nombres[i]);
       tr.append(td);
     }
     return tr;
