@@ -1,0 +1,190 @@
+id,region,codigo_division,division,contexto,fecha_inicio,fecha_fin,medida,valor_esperado,formato,valor_mostrado,control,control_tipo,diferencia_con_control
+Nacional-0-2024-12-M,Nacional,0,Nivel general,mes,2024-12-01,2024-12-01,Índice,7694.0075,indice,"7.694,01",7694.0075,archivo INDEC,0.0
+Nacional-0-2024-12-M,Nacional,0,Nivel general,mes,2024-12-01,2024-12-01,Variación mensual,0.0270411,pct,"2,7 %",0.027,"publicado por INDEC, 1 decimal (v_m_IPC)",4.11e-05
+Nacional-0-2024-12-M,Nacional,0,Nivel general,mes,2024-12-01,2024-12-01,Variación mensual publicada INDEC,0.027,pct,"2,7 %",0.027,publicado por INDEC (v_m_IPC),0.0
+Nacional-0-2024-12-M,Nacional,0,Nivel general,mes,2024-12-01,2024-12-01,Variación interanual,1.17763627,pct,"117,8 %",1.178,"publicado por INDEC, 1 decimal (v_i_a_IPC)",-0.00036373
+Nacional-0-2024-12-M,Nacional,0,Nivel general,mes,2024-12-01,2024-12-01,Variación interanual publicada INDEC,1.178,pct,"117,8 %",1.178,publicado por INDEC (v_i_a_IPC),0.0
+Nacional-0-2024-12-M,Nacional,0,Nivel general,mes,2024-12-01,2024-12-01,Variación interanual (control SAMEPERIODLASTYEAR),1.17763627,pct,"117,8 %",1.178,"publicado por INDEC, 1 decimal (v_i_a_IPC)",-0.00036373
+Nacional-0-2024-12-M,Nacional,0,Nivel general,mes,2024-12-01,2024-12-01,Variación acumulada del año,1.17763627,pct,"117,8 %",1.17763627,recalculado desde el archivo INDEC,0.0
+Nacional-0-2024-12-M,Nacional,0,Nivel general,mes,2024-12-01,2024-12-01,"Índice relativo al nivel general (serie, base dic. 2022)",100.0,indice,"100,00",100.0,recalculado desde el archivo INDEC,0.0
+Nacional-0-2024-12-P,Nacional,0,Nivel general,período,2023-01-01,2024-12-01,Variación acumulada del período,5.78132581,pct,"578,1 %",5.78132581,recalculado desde el archivo INDEC,0.0
+Nacional-0-2024-12-P,Nacional,0,Nivel general,período,2023-01-01,2024-12-01,Índice relativo al nivel general,100.0,indice,"100,00",100.0,recalculado desde el archivo INDEC,0.0
+Nacional-0-2024-12-P,Nacional,0,Nivel general,período,2023-01-01,2024-12-01,Diferencia vs. nivel general (pp),0.0,pp,"0,0 pp",0.0,recalculado desde el archivo INDEC,0.0
+Nacional-0-2024-12-P,Nacional,0,Nivel general,período,2023-01-01,2024-12-01,Incidencia sobre el nivel general (pp),578.13258122,pp,"578,1 pp",578.13258122,recalculado desde el archivo INDEC y las ponderaciones oficiales,0.0
+Nacional-0-2025-12-M,Nacional,0,Nivel general,mes,2025-12-01,2025-12-01,Índice,10121.3715,indice,"10.121,37",10121.3715,archivo INDEC,0.0
+Nacional-0-2025-12-M,Nacional,0,Nivel general,mes,2025-12-01,2025-12-01,Variación mensual,0.02845272,pct,"2,8 %",0.028,"publicado por INDEC, 1 decimal (v_m_IPC)",0.00045272
+Nacional-0-2025-12-M,Nacional,0,Nivel general,mes,2025-12-01,2025-12-01,Variación mensual publicada INDEC,0.028,pct,"2,8 %",0.028,publicado por INDEC (v_m_IPC),0.0
+Nacional-0-2025-12-M,Nacional,0,Nivel general,mes,2025-12-01,2025-12-01,Variación interanual,0.31548761,pct,"31,5 %",0.315,"publicado por INDEC, 1 decimal (v_i_a_IPC)",0.00048761
+Nacional-0-2025-12-M,Nacional,0,Nivel general,mes,2025-12-01,2025-12-01,Variación interanual publicada INDEC,0.315,pct,"31,5 %",0.315,publicado por INDEC (v_i_a_IPC),0.0
+Nacional-0-2025-12-M,Nacional,0,Nivel general,mes,2025-12-01,2025-12-01,Variación interanual (control SAMEPERIODLASTYEAR),0.31548761,pct,"31,5 %",0.315,"publicado por INDEC, 1 decimal (v_i_a_IPC)",0.00048761
+Nacional-0-2025-12-M,Nacional,0,Nivel general,mes,2025-12-01,2025-12-01,Variación acumulada del año,0.31548761,pct,"31,5 %",0.31548761,recalculado desde el archivo INDEC,0.0
+Nacional-0-2025-12-M,Nacional,0,Nivel general,mes,2025-12-01,2025-12-01,"Índice relativo al nivel general (serie, base dic. 2022)",100.0,indice,"100,00",100.0,recalculado desde el archivo INDEC,0.0
+Nacional-0-2025-12-P,Nacional,0,Nivel general,período,2023-01-01,2025-12-01,Variación acumulada del período,7.92075005,pct,"792,1 %",7.92075005,recalculado desde el archivo INDEC,0.0
+Nacional-0-2025-12-P,Nacional,0,Nivel general,período,2023-01-01,2025-12-01,Índice relativo al nivel general,100.0,indice,"100,00",100.0,recalculado desde el archivo INDEC,0.0
+Nacional-0-2025-12-P,Nacional,0,Nivel general,período,2023-01-01,2025-12-01,Diferencia vs. nivel general (pp),0.0,pp,"0,0 pp",0.0,recalculado desde el archivo INDEC,0.0
+Nacional-0-2025-12-P,Nacional,0,Nivel general,período,2023-01-01,2025-12-01,Incidencia sobre el nivel general (pp),792.07500523,pp,"792,1 pp",792.07500523,recalculado desde el archivo INDEC y las ponderaciones oficiales,0.0
+Nacional-0-2026-09-M,Nacional,0,Nivel general,mes,2026-09-01,2026-09-01,Índice,12514.1508,indice,"12.514,15",12514.1508,archivo INDEC,0.0
+Nacional-0-2026-09-M,Nacional,0,Nivel general,mes,2026-09-01,2026-09-01,Variación mensual,0.0193361,pct,"1,9 %",0.019,"publicado por INDEC, 1 decimal (v_m_IPC)",0.0003361
+Nacional-0-2026-09-M,Nacional,0,Nivel general,mes,2026-09-01,2026-09-01,Variación mensual publicada INDEC,0.019,pct,"1,9 %",0.019,publicado por INDEC (v_m_IPC),0.0
+Nacional-0-2026-09-M,Nacional,0,Nivel general,mes,2026-09-01,2026-09-01,Variación interanual,0.33354943,pct,"33,4 %",0.334,"publicado por INDEC, 1 decimal (v_i_a_IPC)",-0.00045057
+Nacional-0-2026-09-M,Nacional,0,Nivel general,mes,2026-09-01,2026-09-01,Variación interanual publicada INDEC,0.334,pct,"33,4 %",0.334,publicado por INDEC (v_i_a_IPC),0.0
+Nacional-0-2026-09-M,Nacional,0,Nivel general,mes,2026-09-01,2026-09-01,Variación interanual (control SAMEPERIODLASTYEAR),0.33354943,pct,"33,4 %",0.334,"publicado por INDEC, 1 decimal (v_i_a_IPC)",-0.00045057
+Nacional-0-2026-09-M,Nacional,0,Nivel general,mes,2026-09-01,2026-09-01,Variación acumulada del año,0.2364086,pct,"23,6 %",0.2364086,recalculado desde el archivo INDEC,0.0
+Nacional-0-2026-09-M,Nacional,0,Nivel general,mes,2026-09-01,2026-09-01,"Índice relativo al nivel general (serie, base dic. 2022)",100.0,indice,"100,00",100.0,recalculado desde el archivo INDEC,0.0
+Nacional-0-2026-09-P,Nacional,0,Nivel general,período,2023-01-01,2026-09-01,Variación acumulada del período,10.02969211,pct,"1.003,0 %",10.02969211,recalculado desde el archivo INDEC,0.0
+Nacional-0-2026-09-P,Nacional,0,Nivel general,período,2023-01-01,2026-09-01,Índice relativo al nivel general,100.0,indice,"100,00",100.0,recalculado desde el archivo INDEC,0.0
+Nacional-0-2026-09-P,Nacional,0,Nivel general,período,2023-01-01,2026-09-01,Diferencia vs. nivel general (pp),0.0,pp,"0,0 pp",0.0,recalculado desde el archivo INDEC,0.0
+Nacional-0-2026-09-P,Nacional,0,Nivel general,período,2023-01-01,2026-09-01,Incidencia sobre el nivel general (pp),1002.96921128,pp,"1.003,0 pp",1002.96921128,recalculado desde el archivo INDEC y las ponderaciones oficiales,0.0
+Nacional-01-2024-12-M,Nacional,01,Alimentos y bebidas,mes,2024-12-01,2024-12-01,Índice,8127.7647,indice,"8.127,76",8127.7647,archivo INDEC,0.0
+Nacional-01-2024-12-M,Nacional,01,Alimentos y bebidas,mes,2024-12-01,2024-12-01,Variación mensual,0.02209768,pct,"2,2 %",0.022,"publicado por INDEC, 1 decimal (v_m_IPC)",9.768e-05
+Nacional-01-2024-12-M,Nacional,01,Alimentos y bebidas,mes,2024-12-01,2024-12-01,Variación mensual publicada INDEC,0.022,pct,"2,2 %",0.022,publicado por INDEC (v_m_IPC),0.0
+Nacional-01-2024-12-M,Nacional,01,Alimentos y bebidas,mes,2024-12-01,2024-12-01,Variación interanual,0.9473876,pct,"94,7 %",0.947,"publicado por INDEC, 1 decimal (v_i_a_IPC)",0.0003876
+Nacional-01-2024-12-M,Nacional,01,Alimentos y bebidas,mes,2024-12-01,2024-12-01,Variación interanual publicada INDEC,0.947,pct,"94,7 %",0.947,publicado por INDEC (v_i_a_IPC),0.0
+Nacional-01-2024-12-M,Nacional,01,Alimentos y bebidas,mes,2024-12-01,2024-12-01,Variación interanual (control SAMEPERIODLASTYEAR),0.9473876,pct,"94,7 %",0.947,"publicado por INDEC, 1 decimal (v_i_a_IPC)",0.0003876
+Nacional-01-2024-12-M,Nacional,01,Alimentos y bebidas,mes,2024-12-01,2024-12-01,Variación acumulada del año,0.9473876,pct,"94,7 %",0.9473876,recalculado desde el archivo INDEC,0.0
+Nacional-01-2024-12-M,Nacional,01,Alimentos y bebidas,mes,2024-12-01,2024-12-01,"Índice relativo al nivel general (serie, base dic. 2022)",100.89448227,indice,"100,89",100.89448227,recalculado desde el archivo INDEC,0.0
+Nacional-01-2024-12-P,Nacional,01,Alimentos y bebidas,período,2023-01-01,2024-12-01,Variación acumulada del período,5.84198357,pct,"584,2 %",5.84198357,recalculado desde el archivo INDEC,0.0
+Nacional-01-2024-12-P,Nacional,01,Alimentos y bebidas,período,2023-01-01,2024-12-01,Índice relativo al nivel general,100.89448227,indice,"100,89",100.89448227,recalculado desde el archivo INDEC,0.0
+Nacional-01-2024-12-P,Nacional,01,Alimentos y bebidas,período,2023-01-01,2024-12-01,Diferencia vs. nivel general (pp),6.06577571,pp,"6,1 pp",6.06577571,recalculado desde el archivo INDEC,0.0
+Nacional-01-2024-12-P,Nacional,01,Alimentos y bebidas,período,2023-01-01,2024-12-01,Ranking de divisiones,6.0,entero,6,6.0,recalculado desde el archivo INDEC,0.0
+Nacional-01-2024-12-P,Nacional,01,Alimentos y bebidas,período,2023-01-01,2024-12-01,Incidencia sobre el nivel general (pp),164.66254441,pp,"164,7 pp",164.66270907,recalculado desde el archivo INDEC y las ponderaciones oficiales,-0.00016466
+Nacional-01-2025-12-M,Nacional,01,Alimentos y bebidas,mes,2025-12-01,2025-12-01,Índice,10748.4071,indice,"10.748,41",10748.4071,archivo INDEC,0.0
+Nacional-01-2025-12-M,Nacional,01,Alimentos y bebidas,mes,2025-12-01,2025-12-01,Variación mensual,0.03132768,pct,"3,1 %",0.031,"publicado por INDEC, 1 decimal (v_m_IPC)",0.00032768
+Nacional-01-2025-12-M,Nacional,01,Alimentos y bebidas,mes,2025-12-01,2025-12-01,Variación mensual publicada INDEC,0.031,pct,"3,1 %",0.031,publicado por INDEC (v_m_IPC),0.0
+Nacional-01-2025-12-M,Nacional,01,Alimentos y bebidas,mes,2025-12-01,2025-12-01,Variación interanual,0.32243089,pct,"32,2 %",0.322,"publicado por INDEC, 1 decimal (v_i_a_IPC)",0.00043089
+Nacional-01-2025-12-M,Nacional,01,Alimentos y bebidas,mes,2025-12-01,2025-12-01,Variación interanual publicada INDEC,0.322,pct,"32,2 %",0.322,publicado por INDEC (v_i_a_IPC),0.0
+Nacional-01-2025-12-M,Nacional,01,Alimentos y bebidas,mes,2025-12-01,2025-12-01,Variación interanual (control SAMEPERIODLASTYEAR),0.32243089,pct,"32,2 %",0.322,"publicado por INDEC, 1 decimal (v_i_a_IPC)",0.00043089
+Nacional-01-2025-12-M,Nacional,01,Alimentos y bebidas,mes,2025-12-01,2025-12-01,Variación acumulada del año,0.32243089,pct,"32,2 %",0.32243089,recalculado desde el archivo INDEC,0.0
+Nacional-01-2025-12-M,Nacional,01,Alimentos y bebidas,mes,2025-12-01,2025-12-01,"Índice relativo al nivel general (serie, base dic. 2022)",101.42701413,indice,"101,43",101.42701413,recalculado desde el archivo INDEC,0.0
+Nacional-01-2025-12-P,Nacional,01,Alimentos y bebidas,período,2023-01-01,2025-12-01,Variación acumulada del período,8.04805042,pct,"804,8 %",8.04805042,recalculado desde el archivo INDEC,0.0
+Nacional-01-2025-12-P,Nacional,01,Alimentos y bebidas,período,2023-01-01,2025-12-01,Índice relativo al nivel general,101.42701413,indice,"101,43",101.42701413,recalculado desde el archivo INDEC,0.0
+Nacional-01-2025-12-P,Nacional,01,Alimentos y bebidas,período,2023-01-01,2025-12-01,Diferencia vs. nivel general (pp),12.73003636,pp,"12,7 pp",12.73003636,recalculado desde el archivo INDEC,0.0
+Nacional-01-2025-12-P,Nacional,01,Alimentos y bebidas,período,2023-01-01,2025-12-01,Ranking de divisiones,7.0,entero,7,7.0,recalculado desde el archivo INDEC,0.0
+Nacional-01-2025-12-P,Nacional,01,Alimentos y bebidas,período,2023-01-01,2025-12-01,Incidencia sobre el nivel general (pp),226.83832769,pp,"226,8 pp",226.83855453,recalculado desde el archivo INDEC y las ponderaciones oficiales,-0.00022684
+Nacional-01-2026-09-M,Nacional,01,Alimentos y bebidas,mes,2026-09-01,2026-09-01,Índice,13384.1945,indice,"13.384,19",13384.1945,archivo INDEC,0.0
+Nacional-01-2026-09-M,Nacional,01,Alimentos y bebidas,mes,2026-09-01,2026-09-01,Variación mensual,0.02003925,pct,"2,0 %",0.02,"publicado por INDEC, 1 decimal (v_m_IPC)",3.925e-05
+Nacional-01-2026-09-M,Nacional,01,Alimentos y bebidas,mes,2026-09-01,2026-09-01,Variación mensual publicada INDEC,0.02,pct,"2,0 %",0.02,publicado por INDEC (v_m_IPC),0.0
+Nacional-01-2026-09-M,Nacional,01,Alimentos y bebidas,mes,2026-09-01,2026-09-01,Variación interanual,0.35055677,pct,"35,1 %",0.351,"publicado por INDEC, 1 decimal (v_i_a_IPC)",-0.00044323
+Nacional-01-2026-09-M,Nacional,01,Alimentos y bebidas,mes,2026-09-01,2026-09-01,Variación interanual publicada INDEC,0.351,pct,"35,1 %",0.351,publicado por INDEC (v_i_a_IPC),0.0
+Nacional-01-2026-09-M,Nacional,01,Alimentos y bebidas,mes,2026-09-01,2026-09-01,Variación interanual (control SAMEPERIODLASTYEAR),0.35055677,pct,"35,1 %",0.351,"publicado por INDEC, 1 decimal (v_i_a_IPC)",-0.00044323
+Nacional-01-2026-09-M,Nacional,01,Alimentos y bebidas,mes,2026-09-01,2026-09-01,Variación acumulada del año,0.24522586,pct,"24,5 %",0.24522586,recalculado desde el archivo INDEC,0.0
+Nacional-01-2026-09-M,Nacional,01,Alimentos y bebidas,mes,2026-09-01,2026-09-01,"Índice relativo al nivel general (serie, base dic. 2022)",102.15032538,indice,"102,15",102.15032538,recalculado desde el archivo INDEC,0.0
+Nacional-01-2026-09-P,Nacional,01,Alimentos y bebidas,período,2023-01-01,2026-09-01,Variación acumulada del período,10.26686638,pct,"1.026,7 %",10.26686638,recalculado desde el archivo INDEC,0.0
+Nacional-01-2026-09-P,Nacional,01,Alimentos y bebidas,período,2023-01-01,2026-09-01,Índice relativo al nivel general,102.15032538,indice,"102,15",102.15032538,recalculado desde el archivo INDEC,0.0
+Nacional-01-2026-09-P,Nacional,01,Alimentos y bebidas,período,2023-01-01,2026-09-01,Diferencia vs. nivel general (pp),23.71742691,pp,"23,7 pp",23.71742691,recalculado desde el archivo INDEC,0.0
+Nacional-01-2026-09-P,Nacional,01,Alimentos y bebidas,período,2023-01-01,2026-09-01,Ranking de divisiones,7.0,entero,7,7.0,recalculado desde el archivo INDEC,0.0
+Nacional-01-2026-09-P,Nacional,01,Alimentos y bebidas,período,2023-01-01,2026-09-01,Incidencia sobre el nivel general (pp),289.49667288,pp,"289,5 pp",289.49696237,recalculado desde el archivo INDEC y las ponderaciones oficiales,-0.0002895
+Nacional-04-2024-12-M,Nacional,04,Vivienda y servicios,mes,2024-12-01,2024-12-01,Índice,7457.2259,indice,"7.457,23",7457.2259,archivo INDEC,0.0
+Nacional-04-2024-12-M,Nacional,04,Vivienda y servicios,mes,2024-12-01,2024-12-01,Variación mensual,0.05282992,pct,"5,3 %",0.053,"publicado por INDEC, 1 decimal (v_m_IPC)",-0.00017008
+Nacional-04-2024-12-M,Nacional,04,Vivienda y servicios,mes,2024-12-01,2024-12-01,Variación mensual publicada INDEC,0.053,pct,"5,3 %",0.053,publicado por INDEC (v_m_IPC),0.0
+Nacional-04-2024-12-M,Nacional,04,Vivienda y servicios,mes,2024-12-01,2024-12-01,Variación interanual,2.48172309,pct,"248,2 %",2.482,"publicado por INDEC, 1 decimal (v_i_a_IPC)",-0.00027691
+Nacional-04-2024-12-M,Nacional,04,Vivienda y servicios,mes,2024-12-01,2024-12-01,Variación interanual publicada INDEC,2.482,pct,"248,2 %",2.482,publicado por INDEC (v_i_a_IPC),0.0
+Nacional-04-2024-12-M,Nacional,04,Vivienda y servicios,mes,2024-12-01,2024-12-01,Variación interanual (control SAMEPERIODLASTYEAR),2.48172309,pct,"248,2 %",2.482,"publicado por INDEC, 1 decimal (v_i_a_IPC)",-0.00027691
+Nacional-04-2024-12-M,Nacional,04,Vivienda y servicios,mes,2024-12-01,2024-12-01,Variación acumulada del año,2.48172309,pct,"248,2 %",2.48172309,recalculado desde el archivo INDEC,0.0
+Nacional-04-2024-12-M,Nacional,04,Vivienda y servicios,mes,2024-12-01,2024-12-01,"Índice relativo al nivel general (serie, base dic. 2022)",127.85247686,indice,"127,85",127.85247686,recalculado desde el archivo INDEC,0.0
+Nacional-04-2024-12-P,Nacional,04,Vivienda y servicios,período,2023-01-01,2024-12-01,Variación acumulada del período,7.67009301,pct,"767,0 %",7.67009301,recalculado desde el archivo INDEC,0.0
+Nacional-04-2024-12-P,Nacional,04,Vivienda y servicios,período,2023-01-01,2024-12-01,Índice relativo al nivel general,127.85247686,indice,"127,85",127.85247686,recalculado desde el archivo INDEC,0.0
+Nacional-04-2024-12-P,Nacional,04,Vivienda y servicios,período,2023-01-01,2024-12-01,Diferencia vs. nivel general (pp),188.87672027,pp,"188,9 pp",188.87672027,recalculado desde el archivo INDEC,0.0
+Nacional-04-2024-12-P,Nacional,04,Vivienda y servicios,período,2023-01-01,2024-12-01,Ranking de divisiones,1.0,entero,1,1.0,recalculado desde el archivo INDEC,0.0
+Nacional-04-2024-12-P,Nacional,04,Vivienda y servicios,período,2023-01-01,2024-12-01,Incidencia sobre el nivel general (pp),54.40120827,pp,"54,4 pp",54.40126267,recalculado desde el archivo INDEC y las ponderaciones oficiales,-5.44e-05
+Nacional-04-2025-12-M,Nacional,04,Vivienda y servicios,mes,2025-12-01,2025-12-01,Índice,10561.7634,indice,"10.561,76",10561.7634,archivo INDEC,0.0
+Nacional-04-2025-12-M,Nacional,04,Vivienda y servicios,mes,2025-12-01,2025-12-01,Variación mensual,0.03407452,pct,"3,4 %",0.034,"publicado por INDEC, 1 decimal (v_m_IPC)",7.452e-05
+Nacional-04-2025-12-M,Nacional,04,Vivienda y servicios,mes,2025-12-01,2025-12-01,Variación mensual publicada INDEC,0.034,pct,"3,4 %",0.034,publicado por INDEC (v_m_IPC),0.0
+Nacional-04-2025-12-M,Nacional,04,Vivienda y servicios,mes,2025-12-01,2025-12-01,Variación interanual,0.41631265,pct,"41,6 %",0.416,"publicado por INDEC, 1 decimal (v_i_a_IPC)",0.00031265
+Nacional-04-2025-12-M,Nacional,04,Vivienda y servicios,mes,2025-12-01,2025-12-01,Variación interanual publicada INDEC,0.416,pct,"41,6 %",0.416,publicado por INDEC (v_i_a_IPC),0.0
+Nacional-04-2025-12-M,Nacional,04,Vivienda y servicios,mes,2025-12-01,2025-12-01,Variación interanual (control SAMEPERIODLASTYEAR),0.41631265,pct,"41,6 %",0.416,"publicado por INDEC, 1 decimal (v_i_a_IPC)",0.00031265
+Nacional-04-2025-12-M,Nacional,04,Vivienda y servicios,mes,2025-12-01,2025-12-01,Variación acumulada del año,0.41631265,pct,"41,6 %",0.41631265,recalculado desde el archivo INDEC,0.0
+Nacional-04-2025-12-M,Nacional,04,Vivienda y servicios,mes,2025-12-01,2025-12-01,"Índice relativo al nivel general (serie, base dic. 2022)",137.65168141,indice,"137,65",137.65168141,recalculado desde el archivo INDEC,0.0
+Nacional-04-2025-12-P,Nacional,04,Vivienda y servicios,período,2023-01-01,2025-12-01,Variación acumulada del período,11.27956244,pct,"1.128,0 %",11.27956244,recalculado desde el archivo INDEC,0.0
+Nacional-04-2025-12-P,Nacional,04,Vivienda y servicios,período,2023-01-01,2025-12-01,Índice relativo al nivel general,137.65168141,indice,"137,65",137.65168141,recalculado desde el archivo INDEC,0.0
+Nacional-04-2025-12-P,Nacional,04,Vivienda y servicios,período,2023-01-01,2025-12-01,Diferencia vs. nivel general (pp),335.88123892,pp,"335,9 pp",335.88123892,recalculado desde el archivo INDEC,0.0
+Nacional-04-2025-12-P,Nacional,04,Vivienda y servicios,período,2023-01-01,2025-12-01,Ranking de divisiones,1.0,entero,1,1.0,recalculado desde el archivo INDEC,0.0
+Nacional-04-2025-12-P,Nacional,04,Vivienda y servicios,período,2023-01-01,2025-12-01,Incidencia sobre el nivel general (pp),80.03230384,pp,"80,0 pp",80.03238387,recalculado desde el archivo INDEC y las ponderaciones oficiales,-8.003e-05
+Nacional-04-2026-09-M,Nacional,04,Vivienda y servicios,mes,2026-09-01,2026-09-01,Índice,14321.9207,indice,"14.321,92",14321.9207,archivo INDEC,0.0
+Nacional-04-2026-09-M,Nacional,04,Vivienda y servicios,mes,2026-09-01,2026-09-01,Variación mensual,0.03143053,pct,"3,1 %",0.031,"publicado por INDEC, 1 decimal (v_m_IPC)",0.00043053
+Nacional-04-2026-09-M,Nacional,04,Vivienda y servicios,mes,2026-09-01,2026-09-01,Variación mensual publicada INDEC,0.031,pct,"3,1 %",0.031,publicado por INDEC (v_m_IPC),0.0
+Nacional-04-2026-09-M,Nacional,04,Vivienda y servicios,mes,2026-09-01,2026-09-01,Variación interanual,0.49098821,pct,"49,1 %",0.491,"publicado por INDEC, 1 decimal (v_i_a_IPC)",-1.179e-05
+Nacional-04-2026-09-M,Nacional,04,Vivienda y servicios,mes,2026-09-01,2026-09-01,Variación interanual publicada INDEC,0.491,pct,"49,1 %",0.491,publicado por INDEC (v_i_a_IPC),0.0
+Nacional-04-2026-09-M,Nacional,04,Vivienda y servicios,mes,2026-09-01,2026-09-01,Variación interanual (control SAMEPERIODLASTYEAR),0.49098821,pct,"49,1 %",0.491,"publicado por INDEC, 1 decimal (v_i_a_IPC)",-1.179e-05
+Nacional-04-2026-09-M,Nacional,04,Vivienda y servicios,mes,2026-09-01,2026-09-01,Variación acumulada del año,0.35601605,pct,"35,6 %",0.35601605,recalculado desde el archivo INDEC,0.0
+Nacional-04-2026-09-M,Nacional,04,Vivienda y servicios,mes,2026-09-01,2026-09-01,"Índice relativo al nivel general (serie, base dic. 2022)",150.96780221,indice,"150,97",150.96780221,recalculado desde el archivo INDEC,0.0
+Nacional-04-2026-09-P,Nacional,04,Vivienda y servicios,período,2023-01-01,2026-09-01,Variación acumulada del período,15.65128377,pct,"1.565,1 %",15.65128377,recalculado desde el archivo INDEC,0.0
+Nacional-04-2026-09-P,Nacional,04,Vivienda y servicios,período,2023-01-01,2026-09-01,Índice relativo al nivel general,150.96780221,indice,"150,97",150.96780221,recalculado desde el archivo INDEC,0.0
+Nacional-04-2026-09-P,Nacional,04,Vivienda y servicios,período,2023-01-01,2026-09-01,Diferencia vs. nivel general (pp),562.15916604,pp,"562,2 pp",562.15916604,recalculado desde el archivo INDEC,0.0
+Nacional-04-2026-09-P,Nacional,04,Vivienda y servicios,período,2023-01-01,2026-09-01,Ranking de divisiones,1.0,entero,1,1.0,recalculado desde el archivo INDEC,0.0
+Nacional-04-2026-09-P,Nacional,04,Vivienda y servicios,período,2023-01-01,2026-09-01,Incidencia sobre el nivel general (pp),110.77973892,pp,"110,8 pp",110.7798497,recalculado desde el archivo INDEC y las ponderaciones oficiales,-0.00011078
+GBA-0-2024-12-M,GBA,0,Nivel general,mes,2024-12-01,2024-12-01,Índice,7678.7745,indice,"7.678,77",7678.7745,archivo INDEC,0.0
+GBA-0-2024-12-M,GBA,0,Nivel general,mes,2024-12-01,2024-12-01,Variación mensual,0.02865523,pct,"2,9 %",0.029,"publicado por INDEC, 1 decimal (v_m_IPC)",-0.00034477
+GBA-0-2024-12-M,GBA,0,Nivel general,mes,2024-12-01,2024-12-01,Variación mensual publicada INDEC,0.029,pct,"2,9 %",0.029,publicado por INDEC (v_m_IPC),0.0
+GBA-0-2024-12-M,GBA,0,Nivel general,mes,2024-12-01,2024-12-01,Variación interanual,1.22145457,pct,"122,1 %",1.221,"publicado por INDEC, 1 decimal (v_i_a_IPC)",0.00045457
+GBA-0-2024-12-M,GBA,0,Nivel general,mes,2024-12-01,2024-12-01,Variación interanual publicada INDEC,1.221,pct,"122,1 %",1.221,publicado por INDEC (v_i_a_IPC),0.0
+GBA-0-2024-12-M,GBA,0,Nivel general,mes,2024-12-01,2024-12-01,Variación interanual (control SAMEPERIODLASTYEAR),1.22145457,pct,"122,1 %",1.221,"publicado por INDEC, 1 decimal (v_i_a_IPC)",0.00045457
+GBA-0-2024-12-M,GBA,0,Nivel general,mes,2024-12-01,2024-12-01,Variación acumulada del año,1.22145457,pct,"122,1 %",1.22145457,recalculado desde el archivo INDEC,0.0
+GBA-0-2024-12-M,GBA,0,Nivel general,mes,2024-12-01,2024-12-01,"Índice relativo al nivel general (serie, base dic. 2022)",100.0,indice,"100,00",100.0,recalculado desde el archivo INDEC,0.0
+GBA-0-2024-12-P,GBA,0,Nivel general,período,2023-01-01,2024-12-01,Variación acumulada del período,5.88966098,pct,"589,0 %",5.88966098,recalculado desde el archivo INDEC,0.0
+GBA-0-2024-12-P,GBA,0,Nivel general,período,2023-01-01,2024-12-01,Índice relativo al nivel general,100.0,indice,"100,00",100.0,recalculado desde el archivo INDEC,0.0
+GBA-0-2024-12-P,GBA,0,Nivel general,período,2023-01-01,2024-12-01,Diferencia vs. nivel general (pp),0.0,pp,"0,0 pp",0.0,recalculado desde el archivo INDEC,0.0
+GBA-0-2024-12-P,GBA,0,Nivel general,período,2023-01-01,2024-12-01,Incidencia sobre el nivel general (pp),588.96609791,pp,"589,0 pp",588.96609791,recalculado desde el archivo INDEC y las ponderaciones oficiales,0.0
+GBA-0-2025-12-M,GBA,0,Nivel general,mes,2025-12-01,2025-12-01,Índice,10115.6707,indice,"10.115,67",10115.6707,archivo INDEC,0.0
+GBA-0-2025-12-M,GBA,0,Nivel general,mes,2025-12-01,2025-12-01,Variación mensual,0.02792697,pct,"2,8 %",0.028,"publicado por INDEC, 1 decimal (v_m_IPC)",-7.303e-05
+GBA-0-2025-12-M,GBA,0,Nivel general,mes,2025-12-01,2025-12-01,Variación mensual publicada INDEC,0.028,pct,"2,8 %",0.028,publicado por INDEC (v_m_IPC),0.0
+GBA-0-2025-12-M,GBA,0,Nivel general,mes,2025-12-01,2025-12-01,Variación interanual,0.31735483,pct,"31,7 %",0.317,"publicado por INDEC, 1 decimal (v_i_a_IPC)",0.00035483
+GBA-0-2025-12-M,GBA,0,Nivel general,mes,2025-12-01,2025-12-01,Variación interanual publicada INDEC,0.317,pct,"31,7 %",0.317,publicado por INDEC (v_i_a_IPC),0.0
+GBA-0-2025-12-M,GBA,0,Nivel general,mes,2025-12-01,2025-12-01,Variación interanual (control SAMEPERIODLASTYEAR),0.31735483,pct,"31,7 %",0.317,"publicado por INDEC, 1 decimal (v_i_a_IPC)",0.00035483
+GBA-0-2025-12-M,GBA,0,Nivel general,mes,2025-12-01,2025-12-01,Variación acumulada del año,0.31735483,pct,"31,7 %",0.31735483,recalculado desde el archivo INDEC,0.0
+GBA-0-2025-12-M,GBA,0,Nivel general,mes,2025-12-01,2025-12-01,"Índice relativo al nivel general (serie, base dic. 2022)",100.0,indice,"100,00",100.0,recalculado desde el archivo INDEC,0.0
+GBA-0-2025-12-P,GBA,0,Nivel general,período,2023-01-01,2025-12-01,Variación acumulada del período,8.07612819,pct,"807,6 %",8.07612819,recalculado desde el archivo INDEC,0.0
+GBA-0-2025-12-P,GBA,0,Nivel general,período,2023-01-01,2025-12-01,Índice relativo al nivel general,100.0,indice,"100,00",100.0,recalculado desde el archivo INDEC,0.0
+GBA-0-2025-12-P,GBA,0,Nivel general,período,2023-01-01,2025-12-01,Diferencia vs. nivel general (pp),0.0,pp,"0,0 pp",0.0,recalculado desde el archivo INDEC,0.0
+GBA-0-2025-12-P,GBA,0,Nivel general,período,2023-01-01,2025-12-01,Incidencia sobre el nivel general (pp),807.61281893,pp,"807,6 pp",807.61281893,recalculado desde el archivo INDEC y las ponderaciones oficiales,0.0
+GBA-0-2026-09-M,GBA,0,Nivel general,mes,2026-09-01,2026-09-01,Índice,12523.1733,indice,"12.523,17",12523.1733,archivo INDEC,0.0
+GBA-0-2026-09-M,GBA,0,Nivel general,mes,2026-09-01,2026-09-01,Variación mensual,0.0200672,pct,"2,0 %",0.02,"publicado por INDEC, 1 decimal (v_m_IPC)",6.72e-05
+GBA-0-2026-09-M,GBA,0,Nivel general,mes,2026-09-01,2026-09-01,Variación mensual publicada INDEC,0.02,pct,"2,0 %",0.02,publicado por INDEC (v_m_IPC),0.0
+GBA-0-2026-09-M,GBA,0,Nivel general,mes,2026-09-01,2026-09-01,Variación interanual,0.33541085,pct,"33,5 %",0.335,"publicado por INDEC, 1 decimal (v_i_a_IPC)",0.00041085
+GBA-0-2026-09-M,GBA,0,Nivel general,mes,2026-09-01,2026-09-01,Variación interanual publicada INDEC,0.335,pct,"33,5 %",0.335,publicado por INDEC (v_i_a_IPC),0.0
+GBA-0-2026-09-M,GBA,0,Nivel general,mes,2026-09-01,2026-09-01,Variación interanual (control SAMEPERIODLASTYEAR),0.33541085,pct,"33,5 %",0.335,"publicado por INDEC, 1 decimal (v_i_a_IPC)",0.00041085
+GBA-0-2026-09-M,GBA,0,Nivel general,mes,2026-09-01,2026-09-01,Variación acumulada del año,0.23799733,pct,"23,8 %",0.23799733,recalculado desde el archivo INDEC,0.0
+GBA-0-2026-09-M,GBA,0,Nivel general,mes,2026-09-01,2026-09-01,"Índice relativo al nivel general (serie, base dic. 2022)",100.0,indice,"100,00",100.0,recalculado desde el archivo INDEC,0.0
+GBA-0-2026-09-P,GBA,0,Nivel general,período,2023-01-01,2026-09-01,Variación acumulada del período,10.23622245,pct,"1.023,6 %",10.23622245,recalculado desde el archivo INDEC,0.0
+GBA-0-2026-09-P,GBA,0,Nivel general,período,2023-01-01,2026-09-01,Índice relativo al nivel general,100.0,indice,"100,00",100.0,recalculado desde el archivo INDEC,0.0
+GBA-0-2026-09-P,GBA,0,Nivel general,período,2023-01-01,2026-09-01,Diferencia vs. nivel general (pp),0.0,pp,"0,0 pp",0.0,recalculado desde el archivo INDEC,0.0
+GBA-0-2026-09-P,GBA,0,Nivel general,período,2023-01-01,2026-09-01,Incidencia sobre el nivel general (pp),1023.62224492,pp,"1.023,6 pp",1023.62224492,recalculado desde el archivo INDEC y las ponderaciones oficiales,0.0
+GBA-07-2024-12-M,GBA,07,Transporte,mes,2024-12-01,2024-12-01,Índice,7731.2981,indice,"7.731,30",7731.2981,archivo INDEC,0.0
+GBA-07-2024-12-M,GBA,07,Transporte,mes,2024-12-01,2024-12-01,Variación mensual,0.01736455,pct,"1,7 %",0.017,"publicado por INDEC, 1 decimal (v_m_IPC)",0.00036455
+GBA-07-2024-12-M,GBA,07,Transporte,mes,2024-12-01,2024-12-01,Variación mensual publicada INDEC,0.017,pct,"1,7 %",0.017,publicado por INDEC (v_m_IPC),0.0
+GBA-07-2024-12-M,GBA,07,Transporte,mes,2024-12-01,2024-12-01,Variación interanual,1.5831762,pct,"158,3 %",1.583,"publicado por INDEC, 1 decimal (v_i_a_IPC)",0.0001762
+GBA-07-2024-12-M,GBA,07,Transporte,mes,2024-12-01,2024-12-01,Variación interanual publicada INDEC,1.583,pct,"158,3 %",1.583,publicado por INDEC (v_i_a_IPC),0.0
+GBA-07-2024-12-M,GBA,07,Transporte,mes,2024-12-01,2024-12-01,Variación interanual (control SAMEPERIODLASTYEAR),1.5831762,pct,"158,3 %",1.583,"publicado por INDEC, 1 decimal (v_i_a_IPC)",0.0001762
+GBA-07-2024-12-M,GBA,07,Transporte,mes,2024-12-01,2024-12-01,Variación acumulada del año,1.5831762,pct,"158,3 %",1.5831762,recalculado desde el archivo INDEC,0.0
+GBA-07-2024-12-M,GBA,07,Transporte,mes,2024-12-01,2024-12-01,"Índice relativo al nivel general (serie, base dic. 2022)",104.28656694,indice,"104,29",104.28656694,recalculado desde el archivo INDEC,0.0
+GBA-07-2024-12-P,GBA,07,Transporte,período,2023-01-01,2024-12-01,Variación acumulada del período,6.18499091,pct,"618,5 %",6.18499091,recalculado desde el archivo INDEC,0.0
+GBA-07-2024-12-P,GBA,07,Transporte,período,2023-01-01,2024-12-01,Índice relativo al nivel general,104.28656694,indice,"104,29",104.28656694,recalculado desde el archivo INDEC,0.0
+GBA-07-2024-12-P,GBA,07,Transporte,período,2023-01-01,2024-12-01,Diferencia vs. nivel general (pp),29.53299297,pp,"29,5 pp",29.53299297,recalculado desde el archivo INDEC,0.0
+GBA-07-2024-12-P,GBA,07,Transporte,período,2023-01-01,2024-12-01,Ranking de divisiones,5.0,entero,5,5.0,recalculado desde el archivo INDEC,0.0
+GBA-07-2024-12-P,GBA,07,Transporte,período,2023-01-01,2024-12-01,Incidencia sobre el nivel general (pp),69.20773492,pp,"69,2 pp",69.20773492,recalculado desde el archivo INDEC y las ponderaciones oficiales,0.0
+GBA-07-2025-12-M,GBA,07,Transporte,mes,2025-12-01,2025-12-01,Índice,10280.643,indice,"10.280,64",10280.643,archivo INDEC,0.0
+GBA-07-2025-12-M,GBA,07,Transporte,mes,2025-12-01,2025-12-01,Variación mensual,0.04217308,pct,"4,2 %",0.042,"publicado por INDEC, 1 decimal (v_m_IPC)",0.00017308
+GBA-07-2025-12-M,GBA,07,Transporte,mes,2025-12-01,2025-12-01,Variación mensual publicada INDEC,0.042,pct,"4,2 %",0.042,publicado por INDEC (v_m_IPC),0.0
+GBA-07-2025-12-M,GBA,07,Transporte,mes,2025-12-01,2025-12-01,Variación interanual,0.32974345,pct,"33,0 %",0.33,"publicado por INDEC, 1 decimal (v_i_a_IPC)",-0.00025655
+GBA-07-2025-12-M,GBA,07,Transporte,mes,2025-12-01,2025-12-01,Variación interanual publicada INDEC,0.33,pct,"33,0 %",0.33,publicado por INDEC (v_i_a_IPC),0.0
+GBA-07-2025-12-M,GBA,07,Transporte,mes,2025-12-01,2025-12-01,Variación interanual (control SAMEPERIODLASTYEAR),0.32974345,pct,"33,0 %",0.33,"publicado por INDEC, 1 decimal (v_i_a_IPC)",-0.00025655
+GBA-07-2025-12-M,GBA,07,Transporte,mes,2025-12-01,2025-12-01,Variación acumulada del año,0.32974345,pct,"33,0 %",0.32974345,recalculado desde el archivo INDEC,0.0
+GBA-07-2025-12-M,GBA,07,Transporte,mes,2025-12-01,2025-12-01,"Índice relativo al nivel general (serie, base dic. 2022)",105.26729451,indice,"105,27",105.26729451,recalculado desde el archivo INDEC,0.0
+GBA-07-2025-12-P,GBA,07,Transporte,período,2023-01-01,2025-12-01,Variación acumulada del período,8.55419459,pct,"855,4 %",8.55419459,recalculado desde el archivo INDEC,0.0
+GBA-07-2025-12-P,GBA,07,Transporte,período,2023-01-01,2025-12-01,Índice relativo al nivel general,105.26729451,indice,"105,27",105.26729451,recalculado desde el archivo INDEC,0.0
+GBA-07-2025-12-P,GBA,07,Transporte,período,2023-01-01,2025-12-01,Diferencia vs. nivel general (pp),47.8066402,pp,"47,8 pp",47.8066402,recalculado desde el archivo INDEC,0.0
+GBA-07-2025-12-P,GBA,07,Transporte,período,2023-01-01,2025-12-01,Ranking de divisiones,5.0,entero,5,5.0,recalculado desde el archivo INDEC,0.0
+GBA-07-2025-12-P,GBA,07,Transporte,período,2023-01-01,2025-12-01,Incidencia sobre el nivel general (pp),95.71823798,pp,"95,7 pp",95.71823798,recalculado desde el archivo INDEC y las ponderaciones oficiales,0.0
+GBA-07-2026-09-M,GBA,07,Transporte,mes,2026-09-01,2026-09-01,Índice,12713.1595,indice,"12.713,16",12713.1595,archivo INDEC,0.0
+GBA-07-2026-09-M,GBA,07,Transporte,mes,2026-09-01,2026-09-01,Variación mensual,0.01749019,pct,"1,7 %",0.017,"publicado por INDEC, 1 decimal (v_m_IPC)",0.00049019
+GBA-07-2026-09-M,GBA,07,Transporte,mes,2026-09-01,2026-09-01,Variación mensual publicada INDEC,0.017,pct,"1,7 %",0.017,publicado por INDEC (v_m_IPC),0.0
+GBA-07-2026-09-M,GBA,07,Transporte,mes,2026-09-01,2026-09-01,Variación interanual,0.37044933,pct,"37,0 %",0.37,"publicado por INDEC, 1 decimal (v_i_a_IPC)",0.00044933
+GBA-07-2026-09-M,GBA,07,Transporte,mes,2026-09-01,2026-09-01,Variación interanual publicada INDEC,0.37,pct,"37,0 %",0.37,publicado por INDEC (v_i_a_IPC),0.0
+GBA-07-2026-09-M,GBA,07,Transporte,mes,2026-09-01,2026-09-01,Variación interanual (control SAMEPERIODLASTYEAR),0.37044933,pct,"37,0 %",0.37,"publicado por INDEC, 1 decimal (v_i_a_IPC)",0.00044933
+GBA-07-2026-09-M,GBA,07,Transporte,mes,2026-09-01,2026-09-01,Variación acumulada del año,0.23661132,pct,"23,7 %",0.23661132,recalculado desde el archivo INDEC,0.0
+GBA-07-2026-09-M,GBA,07,Transporte,mes,2026-09-01,2026-09-01,"Índice relativo al nivel general (serie, base dic. 2022)",105.14944172,indice,"105,15",105.14944172,recalculado desde el archivo INDEC,0.0
+GBA-07-2026-09-P,GBA,07,Transporte,período,2023-01-01,2026-09-01,Variación acumulada del período,10.81482518,pct,"1.081,5 %",10.81482518,recalculado desde el archivo INDEC,0.0
+GBA-07-2026-09-P,GBA,07,Transporte,período,2023-01-01,2026-09-01,Índice relativo al nivel general,105.14944172,indice,"105,15",105.14944172,recalculado desde el archivo INDEC,0.0
+GBA-07-2026-09-P,GBA,07,Transporte,período,2023-01-01,2026-09-01,Diferencia vs. nivel general (pp),57.8602726,pp,"57,9 pp",57.8602726,recalculado desde el archivo INDEC,0.0
+GBA-07-2026-09-P,GBA,07,Transporte,período,2023-01-01,2026-09-01,Ranking de divisiones,6.0,entero,6,6.0,recalculado desde el archivo INDEC,0.0
+GBA-07-2026-09-P,GBA,07,Transporte,período,2023-01-01,2026-09-01,Incidencia sobre el nivel general (pp),121.01384868,pp,"121,0 pp",121.01384868,recalculado desde el archivo INDEC y las ponderaciones oficiales,0.0

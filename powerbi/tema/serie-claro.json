@@ -1,0 +1,60 @@
+{
+  "name": "Serie claro",
+  "dataColors": [
+    "#1d4ed8",
+    "#0f0f0e",
+    "#c4271f",
+    "#0f766e",
+    "#55554f",
+    "#7d93d6",
+    "#a9a9a0",
+    "#8c1d17"
+  ],
+  "background": "#f2f2ee",
+  "foreground": "#0f0f0e",
+  "tableAccent": "#1d4ed8",
+  "good": "#0f766e",
+  "neutral": "#55554f",
+  "bad": "#c4271f",
+  "maximum": "#1d4ed8",
+  "center": "#55554f",
+  "minimum": "#c4271f",
+  "textClasses": {
+    "callout": {
+      "fontSize": 28,
+      "fontFace": "Martian Mono",
+      "color": "#0f0f0e"
+    },
+    "title": {
+      "fontSize": 14,
+      "fontFace": "Bricolage Grotesque",
+      "color": "#0f0f0e"
+    },
+    "header": {
+      "fontSize": 12,
+      "fontFace": "Bricolage Grotesque",
+      "color": "#0f0f0e"
+    },
+    "label": {
+      "fontSize": 11,
+      "fontFace": "Bricolage Grotesque",
+      "color": "#55554f"
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#f2f2ee"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

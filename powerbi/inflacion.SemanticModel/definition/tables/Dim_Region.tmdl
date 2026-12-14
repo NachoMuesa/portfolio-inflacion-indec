@@ -1,0 +1,56 @@
+/// Total nacional y las seis regiones de INDEC, con la participación de cada región en el gasto nacional (Cuadro 6 de la metodología del IPC).
+table Dim_Region
+
+	/// Nombre de la región como lo publica INDEC.
+	column 'Región'
+		dataType: string
+		sourceColumn: "Región"
+		sortByColumn: Orden
+		summarizeBy: none
+
+	column 'Nombre completo'
+		dataType: string
+		sourceColumn: "Nombre completo"
+		sortByColumn: Orden
+		summarizeBy: none
+
+	/// Orden de presentación (Nacional primero).
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceColumn: Orden
+		summarizeBy: none
+
+	column 'Es nacional'
+		dataType: boolean
+		sourceColumn: "Es nacional"
+		summarizeBy: none
+
+	/// Participación de la región en el gasto de consumo nacional, tal como la publica INDEC (3 decimales; suman 1,001).
+	column 'Ponderación regional publicada'
+		dataType: double
+		formatString: 0.000
+		sourceColumn: "Ponderación regional publicada"
+		summarizeBy: none
+
+	/// La anterior dividida por su suma (1,001), para que las seis regiones sumen 1.
+	column 'Ponderación regional'
+		dataType: double
+		formatString: 0.000000
+		sourceColumn: "Ponderación regional"
+		summarizeBy: none
+
+	partition Dim_Region = m
+		mode: import
+		source =
+			let
+				Origen = Csv.Document(File.Contents(RutaDatos & "dim_region.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				VaciosANulos = Table.ReplaceValue(Encabezados, "", null, Replacer.ReplaceValue, Table.ColumnNames(Encabezados)),
+				Tipos = Table.TransformColumnTypes(VaciosANulos, {{"region", type text}, {"nombre_completo", type text}, {"orden", Int64.Type}, {"es_nacional", type logical}, {"ponderacion_publicada", type number}, {"ponderacion_regional", type number}}, "en-US"),
+				Nombres = Table.RenameColumns(Tipos, {{"region", "Región"}, {"nombre_completo", "Nombre completo"}, {"orden", "Orden"}, {"es_nacional", "Es nacional"}, {"ponderacion_publicada", "Ponderación regional publicada"}, {"ponderacion_regional", "Ponderación regional"}})
+			in
+				Nombres
+
+	annotation PBI_ResultType = Table

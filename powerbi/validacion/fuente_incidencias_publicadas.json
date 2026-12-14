@@ -1,0 +1,8 @@
+{
+  "documento": "INDEC, Índice de precios al consumidor (IPC). Cobertura nacional. Septiembre de 2026 (informe técnico)",
+  "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_10_268C45A9444C.pdf",
+  "descargado": "2026-12-14",
+  "sha256": "974b06e98c0344c60bf1d6d69b4f4b375d2b31ed5a9681b2045a0168303e7fda",
+  "cuadros": "Cuadro 7 (incidencia con respecto al mes anterior), Cuadro 8 (acumulada con respecto a diciembre de 2025) y Cuadro 9 (con respecto al mismo mes de 2025), p. 8-9; seis regiones, sin total nacional",
+  "nota": "Transcritos del PDF oficial. Las columnas fecha_inicio/fecha_fin son el contexto de fechas equivalente en el modelo."
+}

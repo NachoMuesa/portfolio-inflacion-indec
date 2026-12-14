@@ -1,0 +1,3 @@
+/// Carpeta que contiene los CSV de powerbi/datos, terminada en barra invertida. Cámbiala una vez, en Inicio > Transformar datos > Administrar parámetros.
+expression RutaDatos = "C:\ruta\al\repo\powerbi\datos\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	annotation PBI_ResultType = Text

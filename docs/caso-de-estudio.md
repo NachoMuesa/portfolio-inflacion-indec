@@ -4,7 +4,7 @@
 
 **Pregunta:** ¿qué rubros y qué regiones empujan la inflación, y cómo cambió el peso de los precios regulados frente a la inflación núcleo desde 2017?
 
-**Stack:** Python (pandas, NumPy), Plotly (Plotly.js en la demo estática) y Streamlit. Para Power BI hay un kit con medidas DAX y una especificación Deneb; el reporte (.pbip) está pendiente.
+**Stack:** Python (pandas, NumPy), Plotly (Plotly.js en la demo estática) y Streamlit. Para Power BI hay un proyecto `.pbip` con el modelo y las medidas DAX (validadas con pandas); falta armar las páginas del reporte en Power BI Desktop.
 
 - Caso de estudio completo (datos, método, resultados, límites): https://nachomuesa.github.io/proyectos/inflacion-indec/
 - Demo: https://nachomuesa.github.io/portfolio-inflacion-indec/

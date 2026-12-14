@@ -9,7 +9,7 @@
 - Caso de estudio completo: https://nachomuesa.github.io/proyectos/inflacion-indec/ (resumen en [`docs/caso-de-estudio.md`](docs/caso-de-estudio.md))
 - **Demo en línea, sin cuenta:** https://nachomuesa.github.io/portfolio-inflacion-indec/ (versión estática, se publica sola con cada push a `main`)
 - Dashboard en Streamlit para correr localmente: `app.py`
-- Kit para armar el reporte de Power BI (medidas DAX sin probar; reporte pendiente): [`powerbi/`](powerbi/README.md)
+- Reporte de Power BI (modelo TMDL, medidas DAX y datos listos; falta abrirlo en Power BI Desktop y diseñar las páginas): [`powerbi/`](powerbi/README.md)
 
 ## Datos
 
@@ -47,7 +47,8 @@ src/ipc/pipeline.py   genera las tablas de data/processed/
 src/ipc/static_site.py genera la versión estática (site/) a partir de las tablas
 web/                  página, estilos y JavaScript de la versión estática (Plotly.js)
 app.py                dashboard Streamlit (respaldo sin cuenta de Power BI)
-powerbi/              medidas DAX (sin probar), especificación Deneb y guía para armar el reporte (.pbip pendiente)
+powerbi/              proyecto .pbip (modelo TMDL, medidas DAX, datos en estrella, valores de validación) y guía para armar el reporte
+src/ipc/powerbi*.py   genera el esquema en estrella (powerbi/datos/) y los valores esperados de las medidas (powerbi/validacion/)
 tests/                tests con datos sintéticos que imitan el formato del INDEC
 ```
 

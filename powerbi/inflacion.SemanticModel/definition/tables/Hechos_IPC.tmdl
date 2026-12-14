@@ -1,0 +1,330 @@
+/// Un registro por mes, región y división (más el nivel general): índice del IPC de INDEC (base dic. 2016 = 100), sus variaciones publicadas y recalculadas, y las referencias necesarias para las medidas. 2023-01 a 2026-09.
+table Hechos_IPC
+
+	/// Primer día del mes al que corresponde el índice.
+	column Fecha
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		sourceColumn: Fecha
+		summarizeBy: none
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Total nacional o una de las seis regiones de INDEC.
+	column 'Región'
+		dataType: string
+		isHidden
+		sourceColumn: "Región"
+		summarizeBy: none
+
+	/// Código INDEC de la división COICOP ('0' = nivel general).
+	column 'Código de división'
+		dataType: string
+		isHidden
+		sourceColumn: "Código de división"
+		summarizeBy: none
+
+	/// Índice de precios al consumidor, base dic. 2016 = 100 (INDEC).
+	column 'Índice INDEC'
+		dataType: double
+		formatString: #,0.0000
+		sourceColumn: "Índice INDEC"
+		summarizeBy: none
+
+	/// Variación mensual que publica INDEC, en puntos porcentuales y con un decimal.
+	column 'Variación mensual publicada (%)'
+		dataType: double
+		formatString: 0.0
+		sourceColumn: "Variación mensual publicada (%)"
+		summarizeBy: none
+
+	/// Variación interanual que publica INDEC, en puntos porcentuales y con un decimal.
+	column 'Variación interanual publicada (%)'
+		dataType: double
+		formatString: 0.0
+		sourceColumn: "Variación interanual publicada (%)"
+		summarizeBy: none
+
+	/// Variación mensual recalculada desde el índice, en puntos porcentuales.
+	column 'Variación mensual calculada (%)'
+		dataType: double
+		formatString: 0.000
+		sourceColumn: "Variación mensual calculada (%)"
+		summarizeBy: none
+
+	/// Variación interanual recalculada desde el índice, en puntos porcentuales.
+	column 'Variación interanual calculada (%)'
+		dataType: double
+		formatString: 0.000
+		sourceColumn: "Variación interanual calculada (%)"
+		summarizeBy: none
+
+	/// Índice del mes anterior (de 2022-12 en adelante: viene del archivo completo, no solo de la ventana).
+	column 'Índice mes anterior'
+		dataType: double
+		formatString: #,0.0000
+		displayFolder: Referencias para cálculo
+		sourceColumn: "Índice mes anterior"
+		summarizeBy: none
+
+	/// Índice del mismo mes del año anterior.
+	column 'Índice hace 12 meses'
+		dataType: double
+		formatString: #,0.0000
+		displayFolder: Referencias para cálculo
+		sourceColumn: "Índice hace 12 meses"
+		summarizeBy: none
+
+	/// Índice de diciembre del año anterior (base de la variación acumulada del año).
+	column 'Índice dic. año anterior'
+		dataType: double
+		formatString: #,0.0000
+		displayFolder: Referencias para cálculo
+		sourceColumn: "Índice dic. año anterior"
+		summarizeBy: none
+
+	/// Ponderación oficial de INDEC de la división en la canasta de su región, dic. 2016 (de 0 a 1). Vacía en el total nacional.
+	column 'Ponderación dic. 2016'
+		dataType: double
+		formatString: 0.0000
+		displayFolder: Referencias para cálculo
+		sourceColumn: "Ponderación dic. 2016"
+		summarizeBy: none
+
+	/// Índice de la división dividido por el nivel general de la misma región y mes, por 100 (en dic. 2016 vale 100).
+	column 'Índice relativo dic. 2016'
+		dataType: double
+		formatString: 0.00
+		displayFolder: Referencias para cálculo
+		sourceColumn: "Índice relativo dic. 2016"
+		summarizeBy: none
+
+	/// Verdadero en el último mes de la ventana (2026-09).
+	column 'Es último mes'
+		dataType: boolean
+		displayFolder: Referencias para cálculo
+		sourceColumn: "Es último mes"
+		summarizeBy: none
+
+	/// Verdadero si las variaciones publicadas y las recalculadas difieren menos de 0,06 puntos (redondeo a un decimal).
+	column 'Publicada coincide con calculada'
+		dataType: boolean
+		displayFolder: Referencias para cálculo
+		sourceColumn: "Publicada coincide con calculada"
+		summarizeBy: none
+
+	/// Región elegida en el filtro. Si no hay una sola región elegida, usa Nacional.
+	measure 'Región activa' = SELECTEDVALUE ( Dim_Region[Región], "Nacional" )
+		displayFolder: 1. Selección
+
+	/// Código de la división elegida ('0' = nivel general). Si no hay una sola división elegida, usa el nivel general.
+	measure 'División activa' = SELECTEDVALUE ( Dim_Division[Código de división], "0" )
+		displayFolder: 1. Selección
+
+	/// Primer mes con datos dentro del filtro de fechas. Es el primer mes del período que se mide.
+	measure 'Fecha inicio selección' = MIN ( Hechos_IPC[Fecha] )
+		formatString: mmm yyyy
+		displayFolder: 1. Selección
+
+	/// Último mes con datos dentro del filtro de fechas. Es el mes en el que se lee el índice.
+	measure 'Fecha fin selección' = MAX ( Hechos_IPC[Fecha] )
+		formatString: mmm yyyy
+		displayFolder: 1. Selección
+
+	/// Último mes cargado en el modelo, sin importar los filtros (hoy 2026-09; el archivo de INDEC trae 2026-10, que queda fuera de la ventana pedida).
+	measure 'Última fecha disponible' = CALCULATE ( MAX ( Hechos_IPC[Fecha] ), ALL ( Hechos_IPC ), ALL ( Dim_Fecha ), ALL ( Dim_Region ), ALL ( Dim_Division ) )
+		formatString: mmm yyyy
+		displayFolder: 1. Selección
+
+	/// Primer mes cargado en el modelo, sin importar los filtros (2023-01). Su 'Índice mes anterior' es la base de diciembre de 2022.
+	measure 'Primera fecha cargada' = CALCULATE ( MIN ( Hechos_IPC[Fecha] ), ALL ( Hechos_IPC ), ALL ( Dim_Fecha ), ALL ( Dim_Region ), ALL ( Dim_Division ) )
+		formatString: mmm yyyy
+		displayFolder: 1. Selección
+
+	/// Índice del IPC (base dic. 2016 = 100) de la región y división elegidas, en el último mes del filtro de fechas.
+	measure 'Índice' =
+			VAR _reg = [Región activa]
+			VAR _div = [División activa]
+			VAR _fin = [Fecha fin selección]
+			RETURN
+				CALCULATE ( SUM ( Hechos_IPC[Índice INDEC] ), Dim_Region[Región] = _reg, Dim_Division[Código de división] = _div, Hechos_IPC[Fecha] = _fin )
+		formatString: #,0.00
+		displayFolder: 2. Índice
+
+	/// Índice del mes anterior al primer mes del filtro de fechas: la base contra la que se mide la variación acumulada del período.
+	measure 'Índice inicial del período' =
+			VAR _reg = [Región activa]
+			VAR _div = [División activa]
+			VAR _ini = [Fecha inicio selección]
+			RETURN
+				CALCULATE ( SUM ( Hechos_IPC[Índice mes anterior] ), Dim_Region[Región] = _reg, Dim_Division[Código de división] = _div, Hechos_IPC[Fecha] = _ini )
+		formatString: #,0.00
+		displayFolder: 2. Índice
+
+	/// Variación del índice respecto del mes anterior, calculada con el cociente de índices (último mes del filtro de fechas).
+	measure 'Variación mensual' =
+			VAR _reg = [Región activa]
+			VAR _div = [División activa]
+			VAR _fin = [Fecha fin selección]
+			VAR _previo = CALCULATE ( SUM ( Hechos_IPC[Índice mes anterior] ), Dim_Region[Región] = _reg, Dim_Division[Código de división] = _div, Hechos_IPC[Fecha] = _fin )
+			VAR _razon = DIVIDE ( [Índice], _previo )
+			RETURN
+				IF ( ISBLANK ( _razon ), BLANK (), _razon - 1 )
+		formatString: 0.0%
+		displayFolder: 3. Variaciones
+
+	/// Variación mensual tal como la publica INDEC (un decimal). Sirve para controlar la calculada.
+	measure 'Variación mensual publicada INDEC' =
+			VAR _reg = [Región activa]
+			VAR _div = [División activa]
+			VAR _fin = [Fecha fin selección]
+			RETURN
+				DIVIDE ( CALCULATE ( SUM ( Hechos_IPC[Variación mensual publicada (%)] ), Dim_Region[Región] = _reg, Dim_Division[Código de división] = _div, Hechos_IPC[Fecha] = _fin ), 100 )
+		formatString: 0.0%
+		displayFolder: 3. Variaciones
+
+	/// Variación del índice respecto del mismo mes del año anterior, por cociente de índices. Funciona desde 2023-01 porque cada registro trae el índice de 12 meses antes.
+	measure 'Variación interanual' =
+			VAR _reg = [Región activa]
+			VAR _div = [División activa]
+			VAR _fin = [Fecha fin selección]
+			VAR _previo = CALCULATE ( SUM ( Hechos_IPC[Índice hace 12 meses] ), Dim_Region[Región] = _reg, Dim_Division[Código de división] = _div, Hechos_IPC[Fecha] = _fin )
+			VAR _razon = DIVIDE ( [Índice], _previo )
+			RETURN
+				IF ( ISBLANK ( _razon ), BLANK (), _razon - 1 )
+		formatString: 0.0%
+		displayFolder: 3. Variaciones
+
+	/// Variación interanual tal como la publica INDEC (un decimal).
+	measure 'Variación interanual publicada INDEC' =
+			VAR _reg = [Región activa]
+			VAR _div = [División activa]
+			VAR _fin = [Fecha fin selección]
+			RETURN
+				DIVIDE ( CALCULATE ( SUM ( Hechos_IPC[Variación interanual publicada (%)] ), Dim_Region[Región] = _reg, Dim_Division[Código de división] = _div, Hechos_IPC[Fecha] = _fin ), 100 )
+		formatString: 0.0%
+		displayFolder: 3. Variaciones
+
+	/// Lo mismo que la variación interanual, pero con inteligencia de tiempo. Solo da valor desde 2024-01, porque el calendario empieza en 2023-01. Debe coincidir con la medida por cociente.
+	measure 'Variación interanual (control SAMEPERIODLASTYEAR)' =
+			VAR _actual = [Índice]
+			VAR _anterior = CALCULATE ( [Índice], SAMEPERIODLASTYEAR ( Dim_Fecha[Fecha] ) )
+			VAR _razon = DIVIDE ( _actual, _anterior )
+			RETURN
+				IF ( ISBLANK ( _razon ), BLANK (), _razon - 1 )
+		formatString: 0.0%
+		displayFolder: 3. Variaciones
+
+	/// Variación del índice desde diciembre del año anterior hasta el último mes del filtro de fechas.
+	measure 'Variación acumulada del año' =
+			VAR _reg = [Región activa]
+			VAR _div = [División activa]
+			VAR _fin = [Fecha fin selección]
+			VAR _dic = CALCULATE ( SUM ( Hechos_IPC[Índice dic. año anterior] ), Dim_Region[Región] = _reg, Dim_Division[Código de división] = _div, Hechos_IPC[Fecha] = _fin )
+			VAR _razon = DIVIDE ( [Índice], _dic )
+			RETURN
+				IF ( ISBLANK ( _razon ), BLANK (), _razon - 1 )
+		formatString: 0.0%
+		displayFolder: 3. Variaciones
+
+	/// Variación del índice desde el mes anterior al primer mes del filtro de fechas hasta el último mes del filtro. Con el filtro 2023-01 a 2026-09 mide todo el período del reporte.
+	measure 'Variación acumulada del período' =
+			VAR _razon = DIVIDE ( [Índice], [Índice inicial del período] )
+			RETURN
+				IF ( ISBLANK ( _razon ), BLANK (), _razon - 1 )
+		formatString: 0.0%
+		displayFolder: 3. Variaciones
+
+	/// La variación acumulada del período del nivel general de la misma región. Es la vara con la que se comparan las divisiones.
+	measure 'Variación acumulada del período (nivel general)' = CALCULATE ( [Variación acumulada del período], Dim_Division[Código de división] = "0" )
+		formatString: 0.0%
+		displayFolder: 3. Variaciones
+
+	/// Precio de la división relativo al nivel general, con base 100 en el mes anterior al inicio del filtro de fechas. Más de 100: la división subió más que el nivel general en el período; menos de 100: menos.
+	measure 'Índice relativo al nivel general' =
+			VAR _div = [Variación acumulada del período]
+			VAR _gral = [Variación acumulada del período (nivel general)]
+			RETURN
+				IF ( ISBLANK ( _div ) || ISBLANK ( _gral ), BLANK (), DIVIDE ( 1 + _div, 1 + _gral ) * 100 )
+		formatString: 0.00
+		displayFolder: 4. Precios relativos
+
+	/// Precio de la división relativo al nivel general en cada mes, con base 100 en diciembre de 2022 (el mes anterior al primer dato cargado). Sirve para líneas en el tiempo: no depende del inicio del filtro de fechas.
+	measure 'Índice relativo al nivel general (serie, base dic. 2022)' =
+			VAR _reg = [Región activa]
+			VAR _div = [División activa]
+			VAR _primera = [Primera fecha cargada]
+			VAR _idx_gral = CALCULATE ( [Índice], Dim_Division[Código de división] = "0" )
+			VAR _base_div = CALCULATE ( SUM ( Hechos_IPC[Índice mes anterior] ), ALL ( Dim_Fecha ), Dim_Region[Región] = _reg, Dim_Division[Código de división] = _div, Hechos_IPC[Fecha] = _primera )
+			VAR _base_gral = CALCULATE ( SUM ( Hechos_IPC[Índice mes anterior] ), ALL ( Dim_Fecha ), Dim_Region[Región] = _reg, Dim_Division[Código de división] = "0", Hechos_IPC[Fecha] = _primera )
+			VAR _razon = DIVIDE ( DIVIDE ( [Índice], _idx_gral ), DIVIDE ( _base_div, _base_gral ) )
+			RETURN
+				IF ( ISBLANK ( _razon ), BLANK (), _razon * 100 )
+		formatString: 0.00
+		displayFolder: 4. Precios relativos
+
+	/// Variación acumulada del período de la división menos la del nivel general, en puntos porcentuales. Positivo: la división subió más que el nivel general.
+	measure 'Diferencia vs. nivel general (pp)' =
+			VAR _div = [Variación acumulada del período]
+			VAR _gral = [Variación acumulada del período (nivel general)]
+			RETURN
+				IF ( ISBLANK ( _div ) || ISBLANK ( _gral ), BLANK (), ( _div - _gral ) * 100 )
+		formatString: "0.0"" pp"""
+		displayFolder: 4. Precios relativos
+
+	/// Posición de la división entre las 12 según su variación acumulada del período (1 = la que más subió). Vacío para el nivel general.
+	measure 'Ranking de divisiones' =
+			VAR _div = [División activa]
+			RETURN
+				IF ( _div = "0", BLANK (),
+					RANKX ( FILTER ( ALL ( Dim_Division ), Dim_Division[Es nivel general] = FALSE () ), [Variación acumulada del período], , DESC, DENSE ) )
+		formatString: 0
+		displayFolder: 4. Precios relativos
+
+	/// Ponderación oficial de dic. 2016 de la división por la variación de su índice en el período (en puntos de índice). Es el numerador de la incidencia. Vacío para el total nacional, que no tiene ponderación propia.
+	measure 'Aporte regional (puntos de índice)' =
+			VAR _reg = [Región activa]
+			VAR _div = [División activa]
+			VAR _fin = [Fecha fin selección]
+			VAR _peso = CALCULATE ( SUM ( Hechos_IPC[Ponderación dic. 2016] ), Dim_Region[Región] = _reg, Dim_Division[Código de división] = _div, Hechos_IPC[Fecha] = _fin )
+			RETURN
+				IF ( ISBLANK ( _peso ), BLANK (), _peso * ( [Índice] - [Índice inicial del período] ) )
+		formatString: #,0.00
+		isHidden
+		displayFolder: 5. Incidencia
+
+	/// Puntos porcentuales de la inflación del período que explica la división: ponderación oficial de INDEC (dic. 2016) × variación del índice de la división ÷ índice inicial del nivel general. Para una región coincide con la incidencia que publica INDEC. Para Nacional es una suma ponderada de las seis regiones (INDEC no publica incidencias nacionales). Para el nivel general devuelve la variación total.
+	measure 'Incidencia sobre el nivel general (pp)' =
+			VAR _reg = [Región activa]
+			VAR _div = [División activa]
+			VAR _base = CALCULATE ( [Índice inicial del período], Dim_Division[Código de división] = "0" )
+			RETURN
+				IF ( _div = "0",
+					[Variación acumulada del período] * 100,
+					IF ( _reg = "Nacional",
+						DIVIDE (
+							SUMX (
+								FILTER ( ALL ( Dim_Region ), Dim_Region[Es nacional] = FALSE () ),
+								Dim_Region[Ponderación regional] * CALCULATE ( [Aporte regional (puntos de índice)] )
+							),
+							_base
+						) * 100,
+						DIVIDE ( [Aporte regional (puntos de índice)], _base ) * 100
+					)
+				)
+		formatString: "0.00"" pp"""
+		displayFolder: 5. Incidencia
+
+	partition Hechos_IPC = m
+		mode: import
+		source =
+			let
+				Origen = Csv.Document(File.Contents(RutaDatos & "hechos_ipc.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				VaciosANulos = Table.ReplaceValue(Encabezados, "", null, Replacer.ReplaceValue, Table.ColumnNames(Encabezados)),
+				Tipos = Table.TransformColumnTypes(VaciosANulos, {{"fecha", type date}, {"region", type text}, {"codigo_division", type text}, {"indice", type number}, {"var_mensual_publicada_pct", type number}, {"var_interanual_publicada_pct", type number}, {"var_mensual_calculada_pct", type number}, {"var_interanual_calculada_pct", type number}, {"indice_mes_anterior", type number}, {"indice_hace_12_meses", type number}, {"indice_dic_anio_anterior", type number}, {"ponderacion_dic2016", type number}, {"indice_relativo_dic2016", type number}, {"es_ultimo_mes", type logical}, {"publicada_coincide_calculada", type logical}}, "en-US"),
+				Nombres = Table.RenameColumns(Tipos, {{"fecha", "Fecha"}, {"region", "Región"}, {"codigo_division", "Código de división"}, {"indice", "Índice INDEC"}, {"var_mensual_publicada_pct", "Variación mensual publicada (%)"}, {"var_interanual_publicada_pct", "Variación interanual publicada (%)"}, {"var_mensual_calculada_pct", "Variación mensual calculada (%)"}, {"var_interanual_calculada_pct", "Variación interanual calculada (%)"}, {"indice_mes_anterior", "Índice mes anterior"}, {"indice_hace_12_meses", "Índice hace 12 meses"}, {"indice_dic_anio_anterior", "Índice dic. año anterior"}, {"ponderacion_dic2016", "Ponderación dic. 2016"}, {"indice_relativo_dic2016", "Índice relativo dic. 2016"}, {"es_ultimo_mes", "Es último mes"}, {"publicada_coincide_calculada", "Publicada coincide con calculada"}})
+			in
+				Nombres
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,14 @@
+codigo_division,division,division_corta,orden,es_nivel_general
+0,Nivel general,Nivel general,1,true
+01,Alimentos y bebidas no alcohólicas,Alimentos y bebidas,2,false
+02,Bebidas alcohólicas y tabaco,Bebidas alcohólicas y tabaco,3,false
+03,Prendas de vestir y calzado,Prendas y calzado,4,false
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Vivienda y servicios,5,false
+05,Equipamiento y mantenimiento del hogar,Equipamiento del hogar,6,false
+06,Salud,Salud,7,false
+07,Transporte,Transporte,8,false
+08,Comunicación,Comunicación,9,false
+09,Recreación y cultura,Recreación y cultura,10,false
+10,Educación,Educación,11,false
+11,Restaurantes y hoteles,Restaurantes y hoteles,12,false
+12,Bienes y servicios varios,Bienes y servicios varios,13,false

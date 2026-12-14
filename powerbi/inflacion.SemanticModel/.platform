@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "inflacion"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6f0c7f3e-4b1a-4d0e-9a57-3c2d8e1b7a10"
+  }
+}

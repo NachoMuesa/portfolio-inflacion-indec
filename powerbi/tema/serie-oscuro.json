@@ -1,0 +1,60 @@
+{
+  "name": "Serie oscuro",
+  "dataColors": [
+    "#7fb0ff",
+    "#f1f1ec",
+    "#ff6b5e",
+    "#2dd4bf",
+    "#a6a69e",
+    "#4a6fb3",
+    "#6c6c66",
+    "#c04a40"
+  ],
+  "background": "#0d0d0c",
+  "foreground": "#f1f1ec",
+  "tableAccent": "#7fb0ff",
+  "good": "#2dd4bf",
+  "neutral": "#a6a69e",
+  "bad": "#ff6b5e",
+  "maximum": "#7fb0ff",
+  "center": "#a6a69e",
+  "minimum": "#ff6b5e",
+  "textClasses": {
+    "callout": {
+      "fontSize": 28,
+      "fontFace": "Martian Mono",
+      "color": "#f1f1ec"
+    },
+    "title": {
+      "fontSize": 14,
+      "fontFace": "Bricolage Grotesque",
+      "color": "#f1f1ec"
+    },
+    "header": {
+      "fontSize": 12,
+      "fontFace": "Bricolage Grotesque",
+      "color": "#f1f1ec"
+    },
+    "label": {
+      "fontSize": 11,
+      "fontFace": "Bricolage Grotesque",
+      "color": "#a6a69e"
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#0d0d0c"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

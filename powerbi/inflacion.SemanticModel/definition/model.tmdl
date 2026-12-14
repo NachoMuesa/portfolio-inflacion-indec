@@ -1,0 +1,21 @@
+model Model
+	culture: es-AR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: es-AR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["RutaDatos","Hechos_IPC","Dim_Fecha","Dim_Region","Dim_Division"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table Hechos_IPC
+ref table Dim_Fecha
+ref table Dim_Region
+ref table Dim_Division
+
+ref expression RutaDatos
+
+ref cultureInfo es-AR

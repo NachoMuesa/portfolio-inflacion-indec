@@ -1,0 +1,9 @@
+{
+  "documento": "INDEC, Metodología del Índice de precios al consumidor (IPC), base diciembre 2016 (archivo metodologia_ipc_nacional_2019.pdf)",
+  "url": "https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_ipc_nacional_2019.pdf",
+  "descargado": "2026-12-14",
+  "sha256": "46345df4caa5cae987b2f9c26eb1a6444b7572e663dc150cc29ae71c46b3c7d0",
+  "ponderaciones_divisiones": "Cuadro 7, 'Estructura de ponderaciones regionales del IPC. Diciembre de 2016. En porcentaje', pp. 45-47 (filas de nivel general y 12 divisiones)",
+  "ponderaciones_regionales": "Cuadro 6, participación de cada región en el gasto de consumo de los hogares (ENGHo 2004/05), p. 23 (publicadas con 3 decimales; suman 1,001)",
+  "nota": "Transcritas a mano desde el PDF oficial. Las ponderaciones de divisiones son las de la canasta de dic. 2016 (base 100) y no cambian en toda la serie; el IPC de canasta fija cumple nivel general = suma de ponderación x índice de cada división."
+}

@@ -1,0 +1,51 @@
+/// Nivel general y las 12 divisiones del IPC (clasificación COICOP adaptada por INDEC).
+table Dim_Division
+
+	/// '0' es el nivel general; '01' a '12' son las divisiones.
+	column 'Código de división'
+		dataType: string
+		sourceColumn: "Código de división"
+		sortByColumn: Orden
+		summarizeBy: none
+
+	/// Nombre oficial de INDEC.
+	column 'División'
+		dataType: string
+		sourceColumn: "División"
+		sortByColumn: Orden
+		summarizeBy: none
+
+	/// Nombre abreviado para gráficos.
+	column 'División (corta)'
+		dataType: string
+		sourceColumn: "División (corta)"
+		sortByColumn: Orden
+		summarizeBy: none
+
+	/// Orden de presentación (nivel general primero).
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceColumn: Orden
+		summarizeBy: none
+
+	/// Verdadero solo en el nivel general; no entra en el ranking de divisiones.
+	column 'Es nivel general'
+		dataType: boolean
+		sourceColumn: "Es nivel general"
+		summarizeBy: none
+
+	partition Dim_Division = m
+		mode: import
+		source =
+			let
+				Origen = Csv.Document(File.Contents(RutaDatos & "dim_division.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				VaciosANulos = Table.ReplaceValue(Encabezados, "", null, Replacer.ReplaceValue, Table.ColumnNames(Encabezados)),
+				Tipos = Table.TransformColumnTypes(VaciosANulos, {{"codigo_division", type text}, {"division", type text}, {"division_corta", type text}, {"orden", Int64.Type}, {"es_nivel_general", type logical}}, "en-US"),
+				Nombres = Table.RenameColumns(Tipos, {{"codigo_division", "Código de división"}, {"division", "División"}, {"division_corta", "División (corta)"}, {"orden", "Orden"}, {"es_nivel_general", "Es nivel general"}})
+			in
+				Nombres
+
+	annotation PBI_ResultType = Table

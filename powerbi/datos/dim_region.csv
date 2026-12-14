@@ -1,0 +1,8 @@
+region,nombre_completo,orden,es_nacional,ponderacion_publicada,ponderacion_regional
+Nacional,Total nacional,1,true,,
+GBA,Gran Buenos Aires,2,false,0.447,0.446553
+Pampeana,Pampeana,3,false,0.342,0.341658
+Noreste,Noreste (NEA),4,false,0.045,0.044955
+Noroeste,Noroeste (NOA),5,false,0.069,0.068931
+Cuyo,Cuyo,6,false,0.052,0.051948
+Patagonia,Patagonia,7,false,0.046,0.045954

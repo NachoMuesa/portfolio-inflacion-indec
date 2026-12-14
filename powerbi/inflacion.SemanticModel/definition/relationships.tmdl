@@ -1,0 +1,11 @@
+relationship rel_hechos_fecha
+	fromColumn: Hechos_IPC.Fecha
+	toColumn: Dim_Fecha.Fecha
+
+relationship rel_hechos_region
+	fromColumn: Hechos_IPC.'Región'
+	toColumn: Dim_Region.'Región'
+
+relationship rel_hechos_division
+	fromColumn: Hechos_IPC.'Código de división'
+	toColumn: Dim_Division.'Código de división'

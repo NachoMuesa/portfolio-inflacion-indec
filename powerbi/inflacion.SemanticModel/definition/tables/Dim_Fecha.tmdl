@@ -1,0 +1,88 @@
+/// Calendario diario de 2023-01-01 a 2026-09-30, sin año fiscal. Los hechos son mensuales y se relacionan con el primer día de cada mes.
+table Dim_Fecha
+	dataCategory: Time
+
+	/// Día del calendario; clave de la tabla de fechas.
+	column Fecha
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		sourceColumn: Fecha
+		summarizeBy: none
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Año'
+		dataType: int64
+		formatString: 0
+		sourceColumn: "Año"
+		summarizeBy: none
+
+	/// T1 a T4.
+	column Trimestre
+		dataType: string
+		sourceColumn: Trimestre
+		summarizeBy: none
+
+	/// 1 a 12; ordena los nombres de mes.
+	column 'Mes número'
+		dataType: int64
+		formatString: 0
+		sourceColumn: "Mes número"
+		summarizeBy: none
+
+	/// Nombre del mes en español.
+	column Mes
+		dataType: string
+		sourceColumn: Mes
+		sortByColumn: 'Mes número'
+		summarizeBy: none
+
+	/// Tres letras (ene, feb, ...).
+	column 'Mes corto'
+		dataType: string
+		sourceColumn: "Mes corto"
+		sortByColumn: 'Mes número'
+		summarizeBy: none
+
+	/// AAAA-MM; sirve de eje y de filtro.
+	column 'Año-Mes'
+		dataType: string
+		sourceColumn: "Año-Mes"
+		sortByColumn: 'Orden año-mes'
+		summarizeBy: none
+
+	/// AAAAMM como número; ordena Año-Mes.
+	column 'Orden año-mes'
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceColumn: "Orden año-mes"
+		summarizeBy: none
+
+	/// Verdadero el día 1: único día que coincide con los hechos.
+	column 'Es inicio de mes'
+		dataType: boolean
+		sourceColumn: "Es inicio de mes"
+		summarizeBy: none
+
+	hierarchy Calendario
+		level 'Año'
+			column: 'Año'
+		level Trimestre
+			column: Trimestre
+		level Mes
+			column: Mes
+
+	partition Dim_Fecha = m
+		mode: import
+		source =
+			let
+				Origen = Csv.Document(File.Contents(RutaDatos & "dim_fecha.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				VaciosANulos = Table.ReplaceValue(Encabezados, "", null, Replacer.ReplaceValue, Table.ColumnNames(Encabezados)),
+				Tipos = Table.TransformColumnTypes(VaciosANulos, {{"fecha", type date}, {"anio", Int64.Type}, {"trimestre", type text}, {"mes_numero", Int64.Type}, {"mes", type text}, {"mes_corto", type text}, {"anio_mes", type text}, {"orden_anio_mes", Int64.Type}, {"es_inicio_de_mes", type logical}}, "en-US"),
+				Nombres = Table.RenameColumns(Tipos, {{"fecha", "Fecha"}, {"anio", "Año"}, {"trimestre", "Trimestre"}, {"mes_numero", "Mes número"}, {"mes", "Mes"}, {"mes_corto", "Mes corto"}, {"anio_mes", "Año-Mes"}, {"orden_anio_mes", "Orden año-mes"}, {"es_inicio_de_mes", "Es inicio de mes"}})
+			in
+				Nombres
+
+	annotation PBI_ResultType = Table
