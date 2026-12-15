@@ -2,6 +2,8 @@
 
 [![Publicación](https://github.com/NachoMuesa/portfolio-inflacion-indec/actions/workflows/pages.yml/badge.svg)](https://github.com/NachoMuesa/portfolio-inflacion-indec/actions/workflows/pages.yml)
 
+> **In English:** This dashboard uses official INDEC consumer price data (Dec 2016 to Oct 2026) to show which categories and regions drive inflation in Argentina. Food and non-alcoholic beverages account for 29% of cumulative inflation from Dec 2016 to Oct 2026. Regulated prices fell to 35% below their Dec 2016 level relative to core inflation (index 64.5 in Dec 2023) and recovered it in 2024-2026 (106.0 in Oct 2026).
+
 **Pregunta:** ¿qué rubros y qué regiones empujan la inflación, y cómo cambió el peso de los precios regulados frente a la inflación núcleo desde 2017?
 
 **Resultado:** alimentos y bebidas explica el 29 % de la inflación acumulada entre dic. 2016 y oct. 2026. Los precios regulados llegaron a estar un 35 % por debajo de su nivel relativo frente a la inflación núcleo de dic. 2016 (índice 64,5 en dic. 2023) y lo recuperaron en 2024-2026 (106,0 en oct. 2026).
