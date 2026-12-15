@@ -43,7 +43,8 @@ select:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
 .estado { color: var(--muted); font-size: 0.85rem; min-height: 1.4em; margin: 6px 0 12px; }
 
 .panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; margin-bottom: 16px; min-width: 0; }
-.dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+/* min(320px, 100%): on viewports narrower than ~352px the two panels shrink instead of widening the page. */
+.dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px; }
 .dos .panel { margin-bottom: 16px; }
 .grafico { width: 100%; min-height: 200px; }
 .nota { color: var(--muted); font-size: 0.8rem; margin: 8px 0 0; }
@@ -87,3 +88,6 @@ footer { color: var(--muted); font-size: 0.85rem; margin-top: 24px; }
   .filtros select { min-width: 0; width: 100%; }
   .filtros > label { flex: 1 1 100%; }
 }
+
+/* Long URLs in the methodology wrap instead of widening the page when it is opened on phones. */
+details li { overflow-wrap: anywhere; }
